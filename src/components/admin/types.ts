@@ -13,6 +13,19 @@ export interface DbStatus {
   configured: boolean;
   connected: boolean;
   useMysqlContent?: boolean;
+  target?: {
+    host: string;
+    port: number;
+    database: string;
+    ssl: boolean;
+  };
+  storage?: {
+    driver: "local" | "sftp" | "ftp" | "whm-http";
+    configured: boolean;
+    publicBaseUrl: string;
+    target: string;
+    warning?: string;
+  };
   error?: string;
   counts?: {
     pages: number;

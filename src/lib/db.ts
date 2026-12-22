@@ -1,4 +1,9 @@
-import mysql, { type Pool, type ResultSetHeader, type RowDataPacket } from "mysql2/promise";
+import mysql, {
+  type Pool,
+  type PoolOptions,
+  type ResultSetHeader,
+  type RowDataPacket,
+} from "mysql2/promise";
 
 declare global {
   var __crownMysqlPool: Pool | undefined;
@@ -13,6 +18,46 @@ export function isDatabaseConfigured(): boolean {
   );
 }
 
+function getMysqlSslOption(): PoolOptions["ssl"] {
+  const raw = (process.env.MYSQL_SSL || "").trim().toLowerCase();
+  if (raw !== "true" && raw !== "1" && raw !== "required") {
+    return undefined;
+  }
+  const rejectUnauthorized =
+    (process.env.MYSQL_SSL_REJECT_UNAUTHORIZED || "true").trim().toLowerCase() !==
+    "false";
+  return { rejectUnauthorized };
+}
+
+export function getMysqlTargetInfo(): {
+  host: string;
+  port: number;
+  database: string;
+  ssl: boolean;
+} {
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  const ssl = Boolean(getMysqlSslOption());
+  if (databaseUrl) {
+    try {
+      const parsed = new URL(databaseUrl);
+      return {
+        host: parsed.hostname || "remote",
+        port: Number(parsed.port || "3306"),
+        database: parsed.pathname.replace(/^\//, "") || "(from uri)",
+        ssl: ssl || parsed.searchParams.has("ssl") || parsed.searchParams.has("sslaccept"),
+      };
+    } catch {
+      return { host: "uri", port: 3306, database: "(from uri)", ssl };
+    }
+  }
+  return {
+    host: process.env.MYSQL_HOST?.trim() || "127.0.0.1",
+    port: Number(process.env.MYSQL_PORT || "3306"),
+    database: process.env.MYSQL_DATABASE?.trim() || "crown_indian_cuisine",
+    ssl,
+  };
+}
+
 export function getPool(): Pool {
   if (!isDatabaseConfigured()) {
     throw new Error("MYSQL_NOT_CONFIGURED");
@@ -20,23 +65,39 @@ export function getPool(): Pool {
 
   if (!globalThis.__crownMysqlPool) {
     const databaseUrl = process.env.DATABASE_URL?.trim();
+    const ssl = getMysqlSslOption();
+    const connectionLimit = Math.min(
+      Math.max(1, Number(process.env.MYSQL_POOL_LIMIT || "10") || 10),
+      50
+    );
+    const connectTimeout = Math.max(
+      1000,
+      Number(process.env.MYSQL_CONNECT_TIMEOUT || "10000") || 10000
+    );
+
+    const common: PoolOptions = {
+      waitForConnections: true,
+      connectionLimit,
+      queueLimit: 0,
+      connectTimeout,
+      enableKeepAlive: true,
+      keepAliveInitialDelay: 10000,
+      ...(ssl ? { ssl } : {}),
+    };
+
     if (databaseUrl) {
       globalThis.__crownMysqlPool = mysql.createPool({
+        ...common,
         uri: databaseUrl,
-        waitForConnections: true,
-        connectionLimit: 10,
-        queueLimit: 0,
       });
     } else {
       globalThis.__crownMysqlPool = mysql.createPool({
+        ...common,
         host: process.env.MYSQL_HOST?.trim() || "127.0.0.1",
         port: Number(process.env.MYSQL_PORT || "3306"),
         user: process.env.MYSQL_USER?.trim() || "root",
         password: process.env.MYSQL_PASSWORD ?? "",
         database: process.env.MYSQL_DATABASE?.trim() || "crown_indian_cuisine",
-        waitForConnections: true,
-        connectionLimit: 10,
-        queueLimit: 0,
       });
     }
   }

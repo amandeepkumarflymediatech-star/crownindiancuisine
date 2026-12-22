@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:seed": "node scripts/seed-mysql.mjs"
+    "db:seed": "node scripts/seed-mysql.mjs",
+    "db:check": "node scripts/check-external.mjs"
   },
   "dependencies": {
     "@ckeditor/ckeditor5-react": "^12.0.0",
@@ -16,13 +17,15 @@
     "@fontsource/poppins": "^5.3.1",
     "@fontsource/roboto": "^5.3.1",
     "@fontsource/roboto-slab": "^5.3.1",
+    "basic-ftp": "^6.2.6",
     "ckeditor5": "^49.3.2",
     "lucide-react": "^0.511.0",
     "mysql2": "^3.27.0",
     "next": "^15.3.3",
     "nodemailer": "^10.6.10",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "ssh2-sftp-client": "^13.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
@@ -30,6 +33,7 @@
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@types/ssh2-sftp-client": "^9.0.6",
     "eslint": "^9.0.0",
     "eslint-config-next": "^15.3.3",
     "tailwindcss": "^4.1.0",

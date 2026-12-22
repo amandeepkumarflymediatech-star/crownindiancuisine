@@ -1,5 +1,6 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
-import { getPool, isDatabaseConfigured } from "./db";
+import { getMysqlTargetInfo, getPool, isDatabaseConfigured } from "./db";
+import { getStorageStatusSummary } from "./storage.server";
 import { ensureMysqlReady } from "./mysql-bootstrap.server";
 import {
   deletePageJson,
@@ -799,9 +800,11 @@ export async function updateInquiryStatusInDb(
 }
 
 export async function getDbStatusSummary() {
+  const storage = getStorageStatusSummary();
   if (!isDatabaseConfigured()) {
-    return { configured: false, connected: false, counts: null };
+    return { configured: false, connected: false, counts: null, storage };
   }
+  const target = getMysqlTargetInfo();
   try {
     await ensureMysqlReady();
     const pool = getPool();
@@ -813,6 +816,8 @@ export async function getDbStatusSummary() {
       configured: true,
       connected: true,
       useMysqlContent: process.env.USE_MYSQL_CONTENT !== "false",
+      target,
+      storage,
       counts: {
         pages: Number(pCount?.c || 0),
         posts: Number(postCount?.c || 0),
@@ -824,6 +829,8 @@ export async function getDbStatusSummary() {
     return {
       configured: true,
       connected: false,
+      target,
+      storage,
       error: err instanceof Error ? err.message : "Database error",
       counts: null,
     };

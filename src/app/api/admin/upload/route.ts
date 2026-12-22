@@ -1,7 +1,7 @@
-import fs from "node:fs/promises";
 import path from "node:path";
 import { NextResponse } from "next/server";
 import { isAdminRequestAuthorized } from "@/lib/admin-auth";
+import { uploadToStorage } from "@/lib/storage.server";
 
 const ALLOWED_EXT = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"]);
 const MAX_BYTES = 10 * 1024 * 1024; // 10 MB
@@ -30,30 +30,23 @@ export async function POST(request: Request) {
       );
     }
 
-    const now = new Date();
-    const year = String(now.getFullYear());
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const baseName = path
-      .basename(file.name, ext)
-      .toLowerCase()
-      .replace(/[^a-z0-9-]+/g, "-")
-      .replace(/^-|-$/g, "") || "image";
-    const fileName = `${baseName}-${Date.now()}${ext}`;
-
-    const relDir = path.join("media", "uploads", year, month);
-    const absDir = path.join(process.cwd(), "public", relDir);
-    await fs.mkdir(absDir, { recursive: true });
-
     const buffer = Buffer.from(await file.arrayBuffer());
-    await fs.writeFile(path.join(absDir, fileName), buffer);
+    const result = await uploadToStorage({
+      buffer,
+      originalName: file.name,
+      mimeType: file.type,
+      ext,
+    });
 
-    const publicUrl = `/${relDir.replace(/\\/g, "/")}/${fileName}`;
-    return NextResponse.json({ ok: true, url: publicUrl });
+    return NextResponse.json({
+      ok: true,
+      url: result.url,
+      driver: result.driver,
+    });
   } catch (err) {
     console.error("[Admin Upload Error]", err);
-    return NextResponse.json(
-      { error: "Failed to upload image." },
-      { status: 500 }
-    );
+    const message =
+      err instanceof Error ? err.message : "Failed to upload image.";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

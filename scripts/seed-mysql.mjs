@@ -31,10 +31,32 @@ function toMysqlDate(iso) {
   return d.toISOString().slice(0, 19).replace("T", " ");
 }
 
-async function main() {
-  const root = process.cwd();
-  loadEnvFile(path.join(root, ".env.local"));
-  loadEnvFile(path.join(root, ".env"));
+function getSslConfig() {
+  const raw = (process.env.MYSQL_SSL || "").trim().toLowerCase();
+  if (raw !== "true" && raw !== "1" && raw !== "required") return undefined;
+  const rejectUnauthorized =
+    (process.env.MYSQL_SSL_REJECT_UNAUTHORIZED || "true").trim().toLowerCase() !==
+    "false";
+  return { rejectUnauthorized };
+}
+
+async function openMysqlConnection() {
+  const databaseUrl = process.env.DATABASE_URL?.trim();
+  const ssl = getSslConfig();
+  const connectTimeout = Math.max(
+    1000,
+    Number(process.env.MYSQL_CONNECT_TIMEOUT || "15000") || 15000
+  );
+
+  if (databaseUrl) {
+    console.log("Connecting to MySQL via DATABASE_URL...");
+    return mysql.createConnection({
+      uri: databaseUrl,
+      multipleStatements: true,
+      connectTimeout,
+      ...(ssl ? { ssl } : {}),
+    });
+  }
 
   const host = process.env.MYSQL_HOST || "127.0.0.1";
   const port = Number(process.env.MYSQL_PORT || "3306");
@@ -42,22 +64,58 @@ async function main() {
   const password = process.env.MYSQL_PASSWORD ?? "";
   const database = process.env.MYSQL_DATABASE || "crown_indian_cuisine";
 
-  console.log(`Connecting to MySQL at ${host}:${port} as ${user}...`);
-  const conn = await mysql.createConnection({
-    host,
-    port,
-    user,
-    password,
-    multipleStatements: true,
-  });
+  console.log(`Connecting to MySQL at ${host}:${port} (db: ${database}) as ${user}...`);
 
-  // 1. Apply schema (substitute database name if customized)
-  let schemaSql = fs.readFileSync(path.join(root, "database", "schema.sql"), "utf8");
-  if (database !== "crown_indian_cuisine") {
-    schemaSql = schemaSql.replace(/crown_indian_cuisine/g, database);
+  try {
+    // Prefer connecting directly to the target database (required for WHM/cPanel users
+    // who do not have CREATE DATABASE privileges).
+    return await mysql.createConnection({
+      host,
+      port,
+      user,
+      password,
+      database,
+      multipleStatements: true,
+      connectTimeout,
+      ...(ssl ? { ssl } : {}),
+    });
+  } catch (err) {
+    if (err && (err.code === "ER_BAD_DB_ERROR" || err.errno === 1049)) {
+      console.log(`Database "${database}" does not exist yet; attempting CREATE DATABASE...`);
+      const conn = await mysql.createConnection({
+        host,
+        port,
+        user,
+        password,
+        multipleStatements: true,
+        connectTimeout,
+        ...(ssl ? { ssl } : {}),
+      });
+      await conn.query(
+        `CREATE DATABASE IF NOT EXISTS \`${database.replace(/`/g, "")}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+      );
+      await conn.changeUser({ database });
+      return conn;
+    }
+    throw err;
   }
+}
+
+async function main() {
+  const root = process.cwd();
+  loadEnvFile(path.join(root, ".env.local"));
+  loadEnvFile(path.join(root, ".env"));
+
+  const database = process.env.MYSQL_DATABASE || "(from DATABASE_URL)";
+  const conn = await openMysqlConnection();
+
+  // 1. Apply table schema (strip CREATE DATABASE / USE so WHM/cPanel users succeed)
+  let schemaSql = fs.readFileSync(path.join(root, "database", "schema.sql"), "utf8");
+  schemaSql = schemaSql
+    .replace(/CREATE\s+DATABASE\s+IF\s+NOT\s+EXISTS[\s\S]*?;/gi, "")
+    .replace(/USE\s+`?[^`;]+`?\s*;/gi, "")
+    .trim();
   await conn.query(schemaSql);
-  await conn.changeUser({ database });
   console.log(`Schema ensured on database "${database}".`);
 
   // 2. Seed site_settings + global_scripts

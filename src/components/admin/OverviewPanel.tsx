@@ -111,6 +111,15 @@ export function OverviewPanel({
                 {dbStatus?.connected ? "Connected" : "Not Connected"}
               </span>
             </div>
+            {dbStatus?.target && (
+              <div className="flex items-center justify-between py-2 border-b border-gray-100 gap-3">
+                <span className="text-gray-600 shrink-0">Database Target</span>
+                <span className="font-mono text-xs text-gray-700 truncate">
+                  {dbStatus.target.host}:{dbStatus.target.port}/{dbStatus.target.database}
+                  {dbStatus.target.ssl ? " (SSL)" : ""}
+                </span>
+              </div>
+            )}
             <div className="flex items-center justify-between py-2 border-b border-gray-100">
               <span className="text-gray-600">Live MySQL Content</span>
               <span
@@ -121,6 +130,20 @@ export function OverviewPanel({
                 {dbStatus?.useMysqlContent ? "Enabled (USE_MYSQL_CONTENT=true)" : "Static JSON Fallback"}
               </span>
             </div>
+            {dbStatus?.storage && (
+              <div className="flex items-center justify-between py-2 border-b border-gray-100 gap-3">
+                <span className="text-gray-600 shrink-0">Media Storage</span>
+                <span
+                  className={`font-bold text-xs uppercase ${
+                    dbStatus.storage.configured ? "text-emerald-600" : "text-amber-600"
+                  }`}
+                  title={dbStatus.storage.target}
+                >
+                  {dbStatus.storage.driver}
+                  {!dbStatus.storage.configured ? " (incomplete)" : ""}
+                </span>
+              </div>
+            )}
             <div className="flex items-center justify-between py-2">
               <span className="text-gray-600">DB Seeded Records</span>
               <span className="font-mono text-xs text-gray-700">
