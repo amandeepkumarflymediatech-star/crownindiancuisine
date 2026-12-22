@@ -41,24 +41,58 @@ async function checkMysql() {
   const rejectUnauthorized =
     (process.env.MYSQL_SSL_REJECT_UNAUTHORIZED || "true").trim().toLowerCase() !==
     "false";
+  const allowPublicKeyRetrieval =
+    (process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL || "").trim().toLowerCase() ===
+    "true";
 
-  const conn = await mysql.createConnection(
-    databaseUrl
-      ? {
-          uri: databaseUrl,
-          connectTimeout: 10000,
-          ...(sslEnabled ? { ssl: { rejectUnauthorized } } : {}),
-        }
-      : {
-          host,
-          port: Number(process.env.MYSQL_PORT || "3306"),
-          user,
-          password: process.env.MYSQL_PASSWORD ?? "",
-          database,
-          connectTimeout: 10000,
-          ...(sslEnabled ? { ssl: { rejectUnauthorized } } : {}),
-        }
-  );
+  const baseConfig = databaseUrl
+    ? {
+        uri: databaseUrl,
+        connectTimeout: 10000,
+        ...(allowPublicKeyRetrieval ? { allowPublicKeyRetrieval: true } : {}),
+        ...(sslEnabled ? { ssl: { rejectUnauthorized } } : {}),
+      }
+    : {
+        host,
+        port: Number(process.env.MYSQL_PORT || "3306"),
+        user,
+        password: process.env.MYSQL_PASSWORD ?? "",
+        database,
+        connectTimeout: 10000,
+        ...(allowPublicKeyRetrieval ? { allowPublicKeyRetrieval: true } : {}),
+        ...(sslEnabled ? { ssl: { rejectUnauthorized } } : {}),
+      };
+
+  let conn;
+  try {
+    conn = await mysql.createConnection(baseConfig);
+  } catch (err) {
+    if (
+      !databaseUrl &&
+      err &&
+      (err.code === "ER_DBACCESS_DENIED_ERROR" || err.errno === 1044)
+    ) {
+      // Auth succeeded, but user has no access to the specified database.
+      const probe = await mysql.createConnection({
+        ...baseConfig,
+        database: undefined,
+      });
+      try {
+        const [dbs] = await probe.query("SHOW DATABASES");
+        const visible = dbs
+          .map((d) => Object.values(d)[0])
+          .filter((name) => !["information_schema", "performance_schema"].includes(name));
+        console.error(
+          `MySQL: Auth succeeded for '${user}', but no access to '${database}'. Visible databases: ${
+            visible.length ? visible.join(", ") : "(none — assign user to database in cPanel -> MySQL Databases)"
+          }`
+        );
+      } finally {
+        await probe.end();
+      }
+    }
+    throw err;
+  }
 
   try {
     const [[row]] = await conn.query("SELECT VERSION() AS version, DATABASE() AS db");

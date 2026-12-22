@@ -43,6 +43,9 @@ function getSslConfig() {
 async function openMysqlConnection() {
   const databaseUrl = process.env.DATABASE_URL?.trim();
   const ssl = getSslConfig();
+  const allowPublicKeyRetrieval =
+    (process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL || "").trim().toLowerCase() ===
+    "true";
   const connectTimeout = Math.max(
     1000,
     Number(process.env.MYSQL_CONNECT_TIMEOUT || "15000") || 15000
@@ -54,6 +57,7 @@ async function openMysqlConnection() {
       uri: databaseUrl,
       multipleStatements: true,
       connectTimeout,
+      ...(allowPublicKeyRetrieval ? { allowPublicKeyRetrieval: true } : {}),
       ...(ssl ? { ssl } : {}),
     });
   }
@@ -77,6 +81,7 @@ async function openMysqlConnection() {
       database,
       multipleStatements: true,
       connectTimeout,
+      ...(allowPublicKeyRetrieval ? { allowPublicKeyRetrieval: true } : {}),
       ...(ssl ? { ssl } : {}),
     });
   } catch (err) {
@@ -89,6 +94,7 @@ async function openMysqlConnection() {
         password,
         multipleStatements: true,
         connectTimeout,
+        ...(allowPublicKeyRetrieval ? { allowPublicKeyRetrieval: true } : {}),
         ...(ssl ? { ssl } : {}),
       });
       await conn.query(

@@ -82,6 +82,10 @@ export function getPool(): Pool {
       connectTimeout,
       enableKeepAlive: true,
       keepAliveInitialDelay: 10000,
+      ...(process.env.MYSQL_ALLOW_PUBLIC_KEY_RETRIEVAL?.trim().toLowerCase() ===
+      "true"
+        ? { allowPublicKeyRetrieval: true }
+        : {}),
       ...(ssl ? { ssl } : {}),
     };
 
