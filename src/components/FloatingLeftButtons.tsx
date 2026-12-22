@@ -12,7 +12,7 @@ export function FloatingLeftButtons({
       role="navigation"
       aria-label="Quick Actions"
     >
-      <Link href="/diwali-buffet/">Diwali Buffet</Link>
+      {/* <Link href="/diwali-buffet/">Diwali Buffet</Link> */}
       <Link href="/weekend-special/">Weekend Special</Link>
       <a
         href={siteConfig.orderOnlineUrl}

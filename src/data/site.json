@@ -111,11 +111,11 @@
   ],
   "promoPopup": {
     "id": "pum-1233",
-    "title": "Bottomless Brunch & Dinner",
+    "title": "Doing Bottomless Brunch & Dinner for $65 pp with endless beers and in-house wine!",
     "highlight": "Doing Bottomless Brunch & Dinner for $65 pp with endless beers and in-house wine!",
     "timings": [
-      "Monday To Friday: Lunch 11:30 am – 3:00 pm | Dinner 4:30 pm – 9:30 pm",
-      "Saturday & Sunday: Breakfast 9:00 am – 11:30 am | Lunch 11:30 am – 3:00 pm | Dinner 4:30 pm – 9:30 pm"
+      "Monday To Friday:\nLunch 11:30 am – 3:00 pm\nDinner 4:30 pm – 9:30 pm",
+      "Saturday & Sunday\nBreakfast & Lunch 9:00 am – 3:00 pm\nDinner 4:30 pm – 9:30 pm"
     ],
     "ctaLabel": "Book A Table",
     "ctaHref": "/book-a-table/"
