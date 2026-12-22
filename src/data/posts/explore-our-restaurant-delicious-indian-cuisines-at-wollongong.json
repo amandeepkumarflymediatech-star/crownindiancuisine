@@ -1,0 +1,45 @@
+{
+  "id": 1219,
+  "slug": "explore-our-restaurant-delicious-indian-cuisines-at-wollongong",
+  "route": "/explore-our-restaurant-delicious-indian-cuisines-at-wollongong/",
+  "title": "Explore Our Restaurant & Delicious Indian Cuisines At Wollongong",
+  "date": "2024-05-21T06:32:28",
+  "modified": "2024-09-21T11:44:48",
+  "author": {
+    "id": 1,
+    "name": "admin",
+    "slug": "admin_l3oo4w2f"
+  },
+  "categories": [
+    {
+      "id": 22,
+      "name": "Indian Food",
+      "slug": "indian-food"
+    }
+  ],
+  "tags": [
+    {
+      "id": 21,
+      "name": "Indian Food in Wollongong",
+      "slug": "indian-food-in-wollongong"
+    }
+  ],
+  "featuredImage": "/media/wp-content/uploads/2024/05/Explore-Our-Restaurant-Delicious-Indian-Cuisines-At-Wollongong.jpg",
+  "featuredAlt": "Explore Our Restaurant & Delicious Indian Cuisines At Wollongong",
+  "excerpt": "Indian food has gained quite a lot of popularity all over the world, and Australia is no exception. At Crown Indian Cuisine, we provide diverse Indian food that is not only healthy but also made healthy and hygienic. In this video, you can see our restaurant and mouthwatering cuisines. Our restaurant is spacious and offers […]",
+  "seo": {
+    "title": "List of the best Indian restaurants in Wollongong",
+    "description": "Crown Indian Cuisine is the best Indian restaurant in Wollongong. We offer delicious Indian food, from starters to desserts, and you'll get everything you want.",
+    "canonical": "https://crownindiancuisine.com.au/explore-our-restaurant-delicious-indian-cuisines-at-wollongong/",
+    "robots": [
+      "index, follow",
+      "max-image-preview:large"
+    ],
+    "ogTitle": "Explore the best Indian restaurants in Wollongong",
+    "ogDescription": "Crown Indian Cuisine offers a diverse value of food items. Delicious starters, yummy main course and irresistible desserts. Visit us to taste this deliciousness.",
+    "ogImage": "/media/wp-content/uploads/2024/05/Explore-Our-Restaurant-Delicious-Indian-Cuisines-At-Wollongong.jpg",
+    "jsonLd": []
+  },
+  "articleHtml": "<p class=\"wp-block-paragraph\">Indian food has gained quite a lot of popularity all over the world, and Australia is no exception. At Crown Indian Cuisine, we provide diverse Indian food that is not only healthy but also made healthy and hygienic. In this video, you can see our restaurant and mouthwatering cuisines.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Our restaurant is spacious and offers a diverse value of food items. From delicious starters to yummy main courses to irresistible desserts, we have got you covered with our extensive menu. When you try our food, you will experience that the meals and vegetables are properly cooked and have the right amount of taste and spices. The blend of flavour will give your taste buds a ride and taste to remember.</p>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe title=\"Tasty Treats at Crown Indian Cuisine in Wollongong | Indian Food | Crown Indian Cuisine\" width=\"800\" height=\"450\" src=\"https://www.youtube.com/embed/zDhJIgDmQoo?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen=\"\"></iframe>\n</div></figure>\n\n\n\n<p class=\"wp-block-paragraph\">In our restaurant, you can enjoy the ambience and dine in with your loved ones. We keep coming up with exciting offers and super discount deals. Make sure you follow our social media channels to stay updated about our deals and offers. So, whenever you crave authentic <a href=\"/about-us/\">Indian food</a>, just book your table right away at Crown Indian Cuisine at Wollongong.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+  "readingMinutes": 1
+}

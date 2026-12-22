@@ -1,0 +1,1342 @@
+{
+  "deals": [
+    {
+      "group": "Everday Value Meal",
+      "label": "Ist Deal",
+      "title": "Veg meal box",
+      "price": "$15.99",
+      "lines": [
+        "Half Curry (Choice of Curry)",
+        "Half Rice Box",
+        "1 Plain Naan",
+        "Paneer Butter Masala or Dal Makhani"
+      ]
+    },
+    {
+      "group": "Everday Value Meal",
+      "label": "2nd Deal",
+      "title": "Non veg meal box",
+      "price": "$16.99",
+      "lines": [
+        "Half Curry (Choice of Curry)",
+        "Half Rice",
+        "1 Plain Naan",
+        "Butter Chicken",
+        "Mutton Rogan Josh",
+        "Lamb Saagwala"
+      ]
+    },
+    {
+      "group": "DEALS",
+      "label": "1st Deal",
+      "title": "Veg meal deal",
+      "price": "$26.99",
+      "lines": [
+        "1 Box of Rice (500ml Container)",
+        "1 Plain Naan",
+        "1 Choice of Curry (500ml Separate Container)",
+        "Paneer Butter Masala or Dal Makhani"
+      ]
+    },
+    {
+      "group": "DEALS",
+      "label": "2nd Deal",
+      "title": "Non veg meal deal",
+      "price": "$26.99",
+      "lines": [
+        "1 Box of Rice (500ml Container)",
+        "1 Plain Naan",
+        "1 Choice of Curry (500ml Separate Container)",
+        "Butter Chicken or Mutton Rogan Josh",
+        "Lamb Saagwala"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "crown-speical",
+      "name": "Crown Speical",
+      "items": [
+        {
+          "name": "Veg noodles",
+          "price": "$10.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2025/10/17225439-2.jpg",
+          "alt": "Stir-fried noodles with vegetables in a white dish, served with chopsticks, representing Indian-Chinese fusion cuisine.",
+          "tags": []
+        },
+        {
+          "name": "Bread pakora 4 pc",
+          "price": "$10.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2025/10/17225439-1.jpg",
+          "alt": "Crispy vegetable pakoras with spicy dipping sauce on a white plate against a green background.",
+          "tags": []
+        },
+        {
+          "name": "Chicken noodles",
+          "price": "$13..00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2025/10/17225439.jpg",
+          "alt": "Stir-fried Indian-style noodles with chicken and fresh herbs. Perfect for authentic Indian cuisine lovers.",
+          "tags": []
+        },
+        {
+          "name": "Chole Tikki",
+          "price": "$10.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2025/10/17225439-3.jpg",
+          "alt": "Spicy Indian vegetable cutoff cutlets with green chutney on white plate.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "lunch-speical",
+      "name": "Lunch Speical",
+      "items": [
+        {
+          "name": "VEG THALI",
+          "price": "$20.90",
+          "description": "3 Veg curry + Salad + Plain naan / Garlic naan + Rice( Availability 11 am to 3 pm)",
+          "image": "/media/wp-content/uploads/2024/04/vegthali.jpg",
+          "alt": "Delicious Indian thali platter with assorted curries, rice, naan, and fresh vegetables. Perfect for traditional Indian cuisine fans.",
+          "tags": []
+        },
+        {
+          "name": "Non Veg Thali",
+          "price": "$21.90",
+          "description": "Assorted carnivorous platter with meat, vegetables, and accompaniments.",
+          "image": "/media/wp-content/uploads/2023/11/loho02.png",
+          "alt": "Delicious Indian curry served with naan at Crown Indian Cuisine in Australia.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "appetizers-vegetarian",
+      "name": "Appetizers (Vegetarian)",
+      "items": [
+        {
+          "name": "Punjabi Samosa (V)",
+          "price": "$10.90",
+          "description": "A short pocket pastry filled with vegetables and spices, served with mint sauce.",
+          "image": "/media/wp-content/uploads/2024/02/samosa.jpg",
+          "alt": "Golden fried samosas with green chilies and fresh mint leaves on a red plate, authentic Indian cuisine.",
+          "tags": [
+            "Vegetarian"
+          ]
+        },
+        {
+          "name": "Gadbad Bhajiya (V, GF)",
+          "price": "$15.90",
+          "description": "Onion, potato, cauliflower, zucchini and spinach fritters.(V,GF)",
+          "image": "/media/wp-content/uploads/2024/02/Onion-Fritters.jpg",
+          "alt": "Crispy Indian chicken nuggets with spicy sauce and green chili on a dark plate.",
+          "tags": [
+            "Vegetarian",
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Surkh Laal Paneer Tikka (GF)",
+          "price": "$21.90",
+          "description": "Fresh cottage cheese cubes marinated with red tomato chutney and spices cooked in tandoor.",
+          "image": "/media/wp-content/uploads/2024/02/panner-tikka.jpg",
+          "alt": "Skewered paneer tikka with vegetables on plate, Indian cuisine.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Chana Jor Garam Tikki",
+          "price": "$21.90",
+          "description": "Cheesy potato patties coated with crushed spiced black gram.",
+          "image": "/media/wp-content/uploads/2024/02/tikki.jpg",
+          "alt": "Delicious Indian curry served with noodles and fresh herbs on a wooden plate.",
+          "tags": []
+        },
+        {
+          "name": "Assorted Veg. Platter",
+          "price": "$30.90",
+          "description": "Samosa, Chana jor garam tikki, Gadbad bhajiya (2 Pcs each)",
+          "image": "/media/wp-content/uploads/2024/02/tanddor-pater.jpg",
+          "alt": "Delicious Indian cuisine platter featuring samosas, vegetables, and rice. Perfect for satisfying Indian food cravings.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "indian-street-chaat-from-chandni-chowk-to-crown-street",
+      "name": "Indian street chaat from chandni chowk to crown street",
+      "items": [
+        {
+          "name": "Papdi Chaat",
+          "price": "$17.90",
+          "description": "Homemade crispy crackers loaded with sweet yoghurt, tamrind and mint sauce",
+          "image": "/media/wp-content/uploads/2024/02/dhai.jpg",
+          "alt": "Creamy Indian dessert gulab jamun garnished with colorful pistachios and pomegranate seeds in a wooden bowl.",
+          "tags": []
+        },
+        {
+          "name": "Samosa Chaat",
+          "price": "$17.90",
+          "description": "Crispy samosa serve with assorted sweet, spicy, and tangy chutneys",
+          "image": "/media/wp-content/uploads/2024/02/Untitled-1-Recovered.jpg",
+          "alt": "Golden Samosas with Indian curry and chutneys, authentic Indian cuisine at Crown Indian Cuisine.",
+          "tags": []
+        },
+        {
+          "name": "Pani Puri",
+          "price": "$12.90",
+          "description": "Puffed fried semolina crisp filled with boiled potatoes, chick peas and serve with tamrind, mint water.",
+          "image": "/media/wp-content/uploads/2024/02/pani-puri.jpg",
+          "alt": "Crispy Indian street food served with chutneys and yogurt.",
+          "tags": []
+        },
+        {
+          "name": "Dahi Puri",
+          "price": "$13.90",
+          "description": "Puffed fried semolina crisp filled with boiled potatoes, chick peas and serve with tamrind.",
+          "image": "/media/wp-content/uploads/2024/02/dhai-chat-1.jpg",
+          "alt": "Vegan Indian chickpea salad in crispy edible bowl, healthy vegetarian Indian cuisine.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "appetizers-non-vegetarian",
+      "name": "Appetizers ( Non-Vegetarian)",
+      "items": [
+        {
+          "name": "Kasoori Murgh Boti (GF)",
+          "price": "$20.90",
+          "description": "Charcoal grilled boneless chicken pieces marinated with dried fenugreek leaves yogurt and spices.",
+          "image": "/media/wp-content/uploads/2024/02/MURG-BOTI.jpg",
+          "alt": "Juicy tandoori chicken drumsticks with fresh herbs, served on a rustic wooden board.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Tandoori Murga (Full / Half) (GF)",
+          "price": "$17.90/28.90",
+          "description": "Whole chicken marinated in lime juice, yogurt, red chilli and spices, grilled in tandoor.",
+          "image": "/media/wp-content/uploads/2024/02/tandoor-chiken-1.jpg",
+          "alt": "Succulent tandoori chicken with grilled spices and lemon slices on a white platter.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Barramundi Kadhi Patta",
+          "price": "$21.90",
+          "description": "Deep fried crumb coated fish flavored with curry leaves.",
+          "image": "/media/wp-content/uploads/2024/02/FISH-CURRY.jpg",
+          "alt": "Boneless fish tandoori served with fresh onion, carrot, and mint garnishes on a banana leaf platter.",
+          "tags": []
+        },
+        {
+          "name": "Chapli Kebab (GF)",
+          "price": "$20.90",
+          "description": "Minced meat patties made with aromatics and spices.",
+          "image": "/media/wp-content/uploads/2024/02/KEBAB.jpg",
+          "alt": "Skewered grilled kebab with naan, rice, and roasted vegetables, classic Indian cuisine dish.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Assorted Non Veg. Platter",
+          "price": "$36.90",
+          "description": "Kasoori Murgh Boti, Fish kadi Patta, Chapli Kebab (2 Pcs each)",
+          "image": "/media/wp-content/uploads/2024/02/tanddor-pater-1.jpg",
+          "alt": "Fresh Indian dishes with grilled vegetables and naan bread on a traditional platter.",
+          "tags": []
+        },
+        {
+          "name": "Mix Platter",
+          "price": "$39.90",
+          "description": "Kasoori Murgh Boti, Fish kadi Patta, Samosa and Gadbad Pakoda (2 Pcs each)",
+          "image": "/media/wp-content/uploads/2024/02/non-veg-thali.jpg",
+          "alt": "Taste the Indian Authentic Non Vegetarian Food",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "veg-mains",
+      "name": "Veg. Mains",
+      "items": [
+        {
+          "name": "Taazi Bhuni Subziyan (V,GF)",
+          "price": "$22.90",
+          "description": "Seasonal Mix vegetable cooked in onion tomato masala.",
+          "image": "/media/wp-content/uploads/2024/02/mix-plater2.jpg",
+          "alt": "Roasted vegetable medley with colorful peppers, broccoli, and herbs - vegan Indian cuisine option.",
+          "tags": [
+            "Vegetarian",
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Panch Phoron Aloo Gobhi (V,GF)",
+          "price": "$22.90",
+          "description": "Potato and Cauliflower cooked in rich onion tomato masala and tempered with Indian five spices blend.",
+          "image": "/media/wp-content/uploads/2024/02/ALOO-GOBI.jpg",
+          "alt": "Flavorful Indian vegetable curry with paneer, peas, and spices, served in a black bowl for authentic Indian cuisine.",
+          "tags": [
+            "Vegetarian",
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Kadhai Baigan Bharta (V, GF)",
+          "price": "$22.99",
+          "description": "Diced potatoes & eggplants that have been simmered in a spiced onion tomato masala are cooked with ginger chillies and fresh coriander.",
+          "image": "/media/wp-content/uploads/2024/02/veg.jpg",
+          "alt": "Rich spicy Indian meat curry in a black bowl with fresh herbs and vegetables Indian cuisine.",
+          "tags": [
+            "Vegetarian",
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Pindi Chole (V, GF)",
+          "price": "$22.90",
+          "description": "Your favorite choley cooked in sixteen varieties of Indian spices.",
+          "image": "/media/wp-content/uploads/2024/02/chann-masala.jpg",
+          "alt": "Spicy Indian chickpea curry served in a white bowl, garnished with herbs and green chili.",
+          "tags": [
+            "Vegetarian",
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Shaam Savera",
+          "price": "$24.90",
+          "description": "Spinach koftas filled with creamy cottage cheese on a bed of velvety tomato gravy.",
+          "image": "/media/wp-content/uploads/2024/02/malayi-kopta-1.jpg",
+          "alt": "Spicy Indian chicken meatballs in tomato sauce with basil, garlic bread, and green chutney on wooden table.",
+          "tags": []
+        },
+        {
+          "name": "Paneer Butter Masala (GF)",
+          "price": "$24.90",
+          "description": "Fresh cottage cheese cubes cooked in rich tomato gravy finished with cream, butter.",
+          "image": "/media/wp-content/uploads/2024/02/panner-massla.jpg",
+          "alt": "Rich Indian Butter Chicken curry in creamy tomato sauce with tender chicken pieces.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Palak Paneer (GF)",
+          "price": "$24.90",
+          "description": "Cottage Cheese cubes cooked in rich spinach gravy finished with butter, cream.",
+          "image": "/media/wp-content/uploads/2024/02/palak-panner.jpg",
+          "alt": "Fresh Paneer Palak Curry in a black skillet, served with naan and spices at Crown Indian Cuisine Sydney.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Paneer Taka-Tak (GF)",
+          "price": "$24.90",
+          "description": "Paneer cubes tossed with diced onion & bell peppers, cooked in onion tomato masala with grounded kadhai masala.",
+          "image": "/media/wp-content/uploads/2024/02/PANNER-TIKKA-1.jpg",
+          "alt": "Skewered grilled Indian kebabs on white platter with green chutney.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Makhan Malai Kofta (N)",
+          "price": "$24.90",
+          "description": "Sweet khoya and dry fruits stuffed paneer kofta cooked in rich creamy cashew nut gravy.",
+          "image": "/media/wp-content/uploads/2024/02/malayi-kopta-1.jpg",
+          "alt": "Spicy Indian chicken meatballs in tomato sauce with basil, garlic bread, and green chutney on wooden table.",
+          "tags": []
+        },
+        {
+          "name": "Dal Makhani (GF)",
+          "price": "$22.90",
+          "description": "Black Dal soaked overnight, boiled tempered with desi ghee,and finish with butter cream.",
+          "image": "/media/wp-content/uploads/2024/02/dall-makhni.jpg",
+          "alt": "Savory Indian black chickpea curry in a traditional metal bowl with garnished cream and cilantro.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "CHILLI CHICKEN",
+          "price": "$23.99",
+          "description": "An indo-chinese fusion with chicken fillets fried with crispy coating and then tossed in a chilly garlic chefs special sauce. Usually served semi dry.",
+          "image": "/media/wp-content/uploads/2024/02/dal-tadka.jpg",
+          "alt": "Spicy Indian lentil dal garnished with fresh cilantro in a traditional clay bowl.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "non-veg-mains",
+      "name": "Non-Veg. Mains",
+      "items": [
+        {
+          "name": "Butter Chicken (GF)",
+          "price": "$25.90",
+          "description": "Chicken cooked in tandoor simmered in satin smooth tomato gravy scented with fenugreek.",
+          "image": "/media/wp-content/uploads/2024/02/Butter-chicken.jpg",
+          "alt": "Creamy Indian butter chicken curry served in a black bowl at Crown Indian Cuisine.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Crown's kitchen Tariwala Murgh (GF)",
+          "price": "$25.90",
+          "description": "A simple Chicken curry, best preparation of chicken cooked in fresh coriander, onion tomato gravy.",
+          "image": "/media/wp-content/uploads/2024/02/desi-murga.jpg",
+          "alt": "Spicy Indian chicken curry served in a black bowl, showcasing authentic Crown Indian Cuisine flavors.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Murgh Methi Malai (GF, N)",
+          "price": "$25.90",
+          "description": "Chicken cooked in creamy fenugreek gravy.",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Kadhai Chicken (GF)",
+          "price": "$25.90",
+          "description": "A delicious, spicy & flavorful dish made with chicken, onions, tomatoes, ginger, garlic & fresh ground spices.",
+          "image": "/media/wp-content/uploads/2024/02/jalferi-chiken.jpg",
+          "alt": "Flavorful Indian chicken curry with vegetables in a traditional stainless steel serving bowl.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Mutton Rogan Josh (GF)",
+          "price": "$27.90",
+          "description": "An aromatic traditional Kashmiri dish, Goat meat cooked with whole spices, kashmiri chilli and yoghurt.",
+          "image": "/media/wp-content/uploads/2024/02/madras-beef.jpg",
+          "alt": "Spicy Indian curry with tender meat, served with fresh cilantro and lemon wedge.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Laal Maans (GF)",
+          "price": "$27.90",
+          "description": "A spicy dish made by using a unique blend of hot aromatic spices and red chilli to give distinctive flavour.",
+          "image": "/media/wp-content/uploads/2024/02/Korma-Lamb.jpg",
+          "alt": "Succulent Indian lamb curry with vegetables in a cast iron skillet for authentic Indian cuisine.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Lamb Korma (GF, N)",
+          "price": "$27.90",
+          "description": "Lamb cooked in mild creamy cashunut gravy.",
+          "image": "/media/wp-content/uploads/2024/02/beef.jpg",
+          "alt": "Rich Indian chicken tikka masala with rice and naan bread at Crown Indian Cuisine.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Lamb Vindaloo (GF)",
+          "price": "$27.90",
+          "description": "A spicy dish made by using a unique blend of hot aromatic spices and vinegar to give distinctive flavour.",
+          "image": "/media/wp-content/uploads/2024/02/vindaloo.jpg",
+          "alt": "Savory Indian beef curry with vegetables in a traditional clay pot. Perfect for authentic Indian cuisine lovers.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Lamb Saagwala (GF)",
+          "price": "$27.90",
+          "description": "lamb cooked in spinach curry with blend of indian herbs & spices.",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Bengali Macher Jhol (GF)",
+          "price": "$29.90",
+          "description": "Barramundi cooked with onion tomatoes masala and tempered with mustard seeds & fresh curry leaves.",
+          "image": "/media/wp-content/uploads/2024/02/railway-chiken.jpg",
+          "alt": "Slow-cooked Indian lamb curry in rich, flavorful gravy with tender meat and aromatic spices.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Prawn Malai Curry (GF)",
+          "price": "$29.90",
+          "description": "Prawns cooked in aromatic grounded spices and coconut cream.",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": [
+            "Gluten Free"
+          ]
+        },
+        {
+          "name": "Jhinga Masala (GF)",
+          "price": "$29.90",
+          "description": "Prawns toasted with red chilli, capsicum, tomatoes, onion and caraway seeds finished with masala gravy.",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": [
+            "Gluten Free"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naan-breads",
+      "name": "NAAN BREADS",
+      "items": [
+        {
+          "name": "Plain Naan",
+          "price": "$5.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/Brushed-naan-1.jpg",
+          "alt": "Soft naan bread with herbs and charred spots on a black plate.",
+          "tags": []
+        },
+        {
+          "name": "Butter Naan",
+          "price": "$6.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/Brushed-naan.jpg",
+          "alt": "Steamed naan bread with herbs and charred spots, served with dipping sauce, from Crown Indian Cuisine in Australia.",
+          "tags": []
+        },
+        {
+          "name": "Tandoori Roti",
+          "price": "$5.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/tandoor-roti.jpg",
+          "alt": "Folded naan bread served on a black plate with spices and rolling pins in the background.",
+          "tags": []
+        },
+        {
+          "name": "Garlic Naan",
+          "price": "$6.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/Garlic-naan.jpg",
+          "alt": "Soft Naan bread topped with fresh cilantro and served with creamy hummus, perfect for Indian cuisine lovers.",
+          "tags": []
+        },
+        {
+          "name": "Cheese Naan",
+          "price": "$7.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/Garllic-chese-naan.jpg",
+          "alt": "Freshly baked naan bread served with Indian curry at Crown Indian Cuisine.",
+          "tags": []
+        },
+        {
+          "name": "Cheese & Garlic Naan",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/naan.jpg",
+          "alt": "Soft Indian naan bread topped with fresh herbs and served with flavorful chutneys. Perfect for accompanying Indian cuisine dishes.",
+          "tags": []
+        },
+        {
+          "name": "Zaitooni Naan",
+          "price": "$8.90",
+          "description": "(Naan topped with olives, chiili flakes and herbs)",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Pshawari Naan",
+          "price": "$9.90",
+          "description": "Naan stuffed with dry fruits",
+          "image": "/media/wp-content/uploads/2024/02/kemma-naan.jpg",
+          "alt": "Crispy garlic naan bread served with yogurt and Indian spices. Perfect for Indian cuisine lovers and takeout.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "rice",
+      "name": "RICE",
+      "items": [
+        {
+          "name": "Boiled Rice",
+          "price": "$5.90",
+          "description": "(Steamed Basmati rice. Simple is beautiful!)",
+          "image": "/media/wp-content/uploads/2024/02/basmati-rice.jpg",
+          "alt": "Steamed white rice with fresh herbs on a red bowl, perfect for Indian cuisine meals.",
+          "tags": []
+        },
+        {
+          "name": "Jeera Matar Pulao",
+          "price": "$6.90",
+          "description": "(an-tossed long grain rice with green peas and cumin seeds)",
+          "image": "/media/wp-content/uploads/2024/02/Jeraa-rice.jpg",
+          "alt": "Flavorful Indian Basmati rice with spices and herbs, served in a wooden bowl at Crown Indian Cuisine.",
+          "tags": []
+        },
+        {
+          "name": "Kashmiri Pulao",
+          "price": "$8.90",
+          "description": "(an-tossed long grain rice with dry fruits and fruit cocktail)",
+          "image": "/media/wp-content/uploads/2024/02/saffron-ric3e.jpg",
+          "alt": "Ground saffron in a white dish for Indian cuisine.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "biryani",
+      "name": "Biryani",
+      "items": [
+        {
+          "name": "Subz ki Biryani",
+          "price": "$22.90",
+          "description": "(Traditional meal of fresh vegetable or meat marinated with spices, herbs and yogurt, cooked between layers of long –grain Basmati rice)",
+          "image": "/media/wp-content/uploads/2024/02/veg-biryani.jpg",
+          "alt": "Steamed vegetable biryani with colorful carrots, peas, and herbs, served on a traditional Indian platter.",
+          "tags": []
+        },
+        {
+          "name": "Dum Murgh Biryani",
+          "price": "$24.90",
+          "description": "(Traditional meal of fresh vegetable or meat marinated with spices, herbs and yogurt, cooked between layers of long –grain Basmati rice)",
+          "image": "/media/wp-content/uploads/2024/02/Goat-biryani.jpg",
+          "alt": "Steamed biryani with tender beef chunks, colorful vegetables, and traditional Indian spices.",
+          "tags": []
+        },
+        {
+          "name": "Hyderabadi Dum Gosht",
+          "price": "$25.90",
+          "description": "(Traditional meal of fresh vegetable or meat marinated with spices, herbs and yogurt, cooked between layers of long –grain Basmati rice)",
+          "image": "/media/wp-content/uploads/2024/02/chicken-biryani.jpg",
+          "alt": "Delicious Indian chicken and rice biryani with spices, herbs, and garnishes from Crown Indian Cuisine.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "dessert",
+      "name": "Dessert",
+      "items": [
+        {
+          "name": "Gulab-e-Gulkand",
+          "price": "$10.90",
+          "description": "Gulab jamun stuffed with rose petal compote",
+          "image": "/media/wp-content/uploads/2024/02/gulab-jamun.jpg",
+          "alt": "Golden Indian Sweets, Indian Dessert, Crown Indian Cuisine, Traditional Indian Confectionery, Authentic Indian Sweets.",
+          "tags": []
+        },
+        {
+          "name": "Rasmalai",
+          "price": "$10.90",
+          "description": "Cottage cheese dumplings in sweetened milk",
+          "image": "/media/wp-content/uploads/2024/02/rasmalyi.jpg",
+          "alt": "Rich Indian Ras Malai dessert with saffron threads, saffron syrup, and creamy milk in a ceramic bowl.",
+          "tags": []
+        },
+        {
+          "name": "Kesar Pista Kulfi",
+          "price": "$10.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/mango-kulfi.jpg",
+          "alt": "Delicious Indian mango kulfi, traditional Indian frozen dessert with pistachios.",
+          "tags": []
+        },
+        {
+          "name": "Hot Gulab Jamun with Vanilla Ice-cream",
+          "price": "$11.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/hot-gulab-jamun-wit-ice.jpg",
+          "alt": "Vanilla ice cream with deep-fried Indian gulab jamun and mint garnish, served on a black plate.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "side-dishes",
+      "name": "SIDE DISHES",
+      "items": [
+        {
+          "name": "Papadums",
+          "price": "$5.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/papdum.jpg",
+          "alt": "Crispy papadums served at Crown Indian Cuisine, authentic Indian restaurant in Australia.",
+          "tags": []
+        },
+        {
+          "name": "Mango Chutney",
+          "price": "$05.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/Green-Chutney.jpg",
+          "alt": "Fresh mint chutney with lemon and green chili, perfect for Indian cuisine.",
+          "tags": []
+        },
+        {
+          "name": "Mint Chutney",
+          "price": "$5.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/Mint-sauses-1.jpg",
+          "alt": "Creamy cilantro chutney for Indian cuisine, perfect for dipping and flavor enhancement.",
+          "tags": []
+        },
+        {
+          "name": "Mix Pickle",
+          "price": "$5.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/Lime-pikle.jpg",
+          "alt": "Assorted Indian curry dishes in black bowls, spicy vegetarian and meat options, authentic Indian cuisine, Crown Indian Cuisine.",
+          "tags": []
+        },
+        {
+          "name": "RAITA",
+          "price": "$5.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/cucumber-raita.jpg",
+          "alt": "Fresh cucumber raita with herbs and spices, served at Crown Indian Cuisine for authentic Indian dining.",
+          "tags": []
+        },
+        {
+          "name": "Onion Salad",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/onion-salad.jpg",
+          "alt": "Fresh sliced red onions with basil on a black bowl, perfect for Indian cuisine dishes.",
+          "tags": []
+        },
+        {
+          "name": "Green Salad",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/Green-salad.jpg",
+          "alt": "Fresh Indian-style mixed salad with tomatoes, cucumbers, lettuce, and red onions in a black bowl.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "kids-menu",
+      "name": "KIDS MENU",
+      "items": [
+        {
+          "name": "Butter Chicken and Rice",
+          "price": "$17.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/buter-chiken-rice.jpg",
+          "alt": "Spicy Indian curry with naan and rice at Crown Indian Cuisine.",
+          "tags": []
+        },
+        {
+          "name": "Dal Makhani Rice",
+          "price": "$15.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/DAL-MAKHNI-RIXE.jpg",
+          "alt": "Spicy Indian curry with vegetables served with fresh vegetable salad at Crown Indian Cuisine.",
+          "tags": []
+        },
+        {
+          "name": "Fish & Chips",
+          "price": "$11.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/cal-chips.jpg",
+          "alt": "Crispy onion rings with spicy Indian chutney on a plate at Crown Indian Cuisine.",
+          "tags": []
+        },
+        {
+          "name": "French Fries",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/fries.jpg",
+          "alt": "Golden French fries with ketchup and mayonnaise at Crown Indian Cuisine, serving Indian-inspired dishes and fast-food favorites.",
+          "tags": []
+        },
+        {
+          "name": "Chicken Nuggets & chip",
+          "price": "$10.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/NUGGETS-CHIPS-1.jpg",
+          "alt": "Crunchy fish fillets with fries, ketchup, and tartar sauce - authentic Indian cuisine flavors.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": "Drinks",
+      "items": [
+        {
+          "name": "Sparkling Water",
+          "price": "$6.50",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Salted Lassi",
+          "price": "$8.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Energy Drink",
+          "price": "$6.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Fresh Lime Soda",
+          "price": "$6.50",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Caned Juice (Orange, Mango, Apple)",
+          "price": "$6.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Tonic Water",
+          "price": "$6.50",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Mineral Water",
+          "price": "$6.50",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Juice",
+          "price": "$8.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/FRUIT.jpg",
+          "alt": "Refreshing citrus cocktail with orange and lemon slices, perfect for warm days at Crown Indian Cuisine.",
+          "tags": []
+        },
+        {
+          "name": "Sweet Lassi",
+          "price": "$10.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/lasi.jpg",
+          "alt": "Creamy cucumber mint lassi in a glass, fresh herbs, and cucumbers on a wooden board.",
+          "tags": []
+        },
+        {
+          "name": "Mango Lassi",
+          "price": "$10.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/MANGO-LAssi.jpg",
+          "alt": "Creamy mango lassi smoothie with pistachio toppings, fresh mango, and nuts at Crown Indian Cuisine.",
+          "tags": []
+        },
+        {
+          "name": "Soft Drink",
+          "price": "$6.50",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/SODA.jpg",
+          "alt": "Refreshing mango lassi in clear glasses on wooden tray, traditional Indian drink served with Crown Indian Cuisine.",
+          "tags": []
+        },
+        {
+          "name": "Lemon lime bitter",
+          "price": "$8.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/LEMON-BITE.jpg",
+          "alt": "Lemon mintade, fresh lemonade with lemon slices and mint leaves, refreshing Indian-inspired beverage at Crown Indian Cuisine.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "mocktails-ice-cream-blended",
+      "name": "Mocktails & ice-cream blended",
+      "items": [
+        {
+          "name": "Virgin Mojito",
+          "price": "$11",
+          "description": "A refreshing mix of lime and mint",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Virgin Pinacolada",
+          "price": "$12",
+          "description": "A refreshing, non-alcoholic mocktail drink made with fresh sweet pineapples, thick creamy coconut milk and ice cubes",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Fruit Punch",
+          "price": "$11",
+          "description": "(Mix Fruit Juice Blended with Ice Cream)",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Chocó Oreo",
+          "price": "$11",
+          "description": "(Oreo Cookies Blended with Milk & Ice Cream)",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Cold Coffee",
+          "price": "$11",
+          "description": "(Nestle Coffee Blended with Milk & Ice Cream)",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Flavored Shake",
+          "price": "$11",
+          "description": "(Milk Blend with Ice Cream as per your Flavor) Strawberry,Chocolate",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "red-wine",
+      "name": "Red Wine",
+      "items": [
+        {
+          "name": "Wirra Wirra Church Block Cab. Shiraz, Merlot",
+          "price": "(Per Glass, Bottle) $11, $50",
+          "description": "Mclaren Vale, SA",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Jacob's Creek Double Barrel Shiraz",
+          "price": "(Per Glass, Bottle) $11, $50",
+          "description": "Vintage",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Smith & Hooper Merlot",
+          "price": "(Per Glass, Bottle) $11, $50",
+          "description": "Wrattonbully, SA",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Oyster Bay,Pinot Noir",
+          "price": "(Per Glass, Bottle) $11, $50",
+          "description": "New Zealand",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "The Butchers Friend Cabernet Sauvignon",
+          "price": "(Per Glass, Bottle) $10, $45",
+          "description": "Barossa Valley, SA",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "white-wine",
+      "name": "White Wine",
+      "items": [
+        {
+          "name": "Giesen Sauvignon Blanc",
+          "price": "(Per Glass, Bottle) $10, $45",
+          "description": "Marlborough, NZ",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Franklin Tate Estate Chardonnay",
+          "price": "(Per Glass, Bottle) $10, $45",
+          "description": "Margaret River 2023",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Chapel Hill Pinot Grigio",
+          "price": "(Per Glass, Bottle) $10, $45",
+          "description": "The Person, Adelaide 2023",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Jim Berry Watervale Riesling",
+          "price": "(Per Glass, Bottle) $10, $45",
+          "description": "Clare Vally, SA",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "rose-wine",
+      "name": "Rose Wine",
+      "items": [
+        {
+          "name": "Hampton Water",
+          "price": "(Per Glass, Bottle) $12, $55",
+          "description": "South of France",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "sparkling-wine",
+      "name": "Sparkling Wine",
+      "items": [
+        {
+          "name": "Amelia Burge Pinot Noir Chard",
+          "price": "(Per Glass, Bottle) $11, $50",
+          "description": "Multi Regional Blend",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Maschio Prosecco",
+          "price": "(Per Glass, Bottle) $9, $40",
+          "description": "Italy",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "sprits",
+      "name": "Sprits",
+      "items": [
+        {
+          "name": "Johnnie Walker Blue Label (30ml)",
+          "price": "$25",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Johnnie Walker Gold Label (30ml)",
+          "price": "$14",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Johnnie Walker Black Label (30ml)",
+          "price": "$11",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Johnnie Walker Red Label (30ml)",
+          "price": "$9",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Chivas Regal (12 years) (30ml)",
+          "price": "$11",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Glenfiddich (30ml)",
+          "price": "$11",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Balantine (30ml)",
+          "price": "$10",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Jameson (30ml)",
+          "price": "$12",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Jim Beam Bourbon (30ml)",
+          "price": "$11",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Singleton (30ml)",
+          "price": "$12",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Canadian club (30ml)",
+          "price": "$9",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Gordin's Gin (30ml)",
+          "price": "$8",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Bombay Sapphire Gin (30ml)",
+          "price": "$8",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Kahlua (30ml)",
+          "price": "$8",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Malibu (30ml)",
+          "price": "$8",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Absolut vodka (30ml)",
+          "price": "$12",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Smirnoff vodka (30ml)",
+          "price": "$12",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        }
+      ]
+    },
+    {
+      "id": "beer",
+      "name": "Beer",
+      "items": [
+        {
+          "name": "Kingfisher (Bottle)",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Corona (Bottle)",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Tooheys extra dry (Bottle)",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Cartlon dry (Bottle)",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Victoria Bitter (Bottle)",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Heineken (Bottle)",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Heineken zero (Bottle)",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Pure Blonde (Bottle)",
+          "price": "$8.90",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        },
+        {
+          "name": "Ginger Beer (Bottle)",
+          "price": "$6.00",
+          "description": "",
+          "image": "/media/wp-content/uploads/2024/02/loho02.png",
+          "alt": "Delicious Indian curry with rice and naan served on a plate.",
+          "tags": []
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How can I order Indian food online in Australia?",
+      "answer": "You can easily order Indian food online in Australia through the restaurant’s website. You can browse the menu to see multiple options, select your favourite dishes, and place your order. Your order will be delivered at your convenience.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">You can easily </span><b>order Indian food online in Australia</b><span style=\"font-weight: 400;\"> through the restaurant’s website. You can browse the menu to see multiple options, select your favourite dishes, and place your order. Your order will be delivered at your convenience.&nbsp;</span></p>"
+    },
+    {
+      "question": "Is it possible to customize the food according to my taste?",
+      "answer": "Yes, many dishes can be customised. It is possible to adjust the spice level from mild to spicy, depending on your taste. It allows you to enjoy Indian Cuisine the way you like it.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">Yes, many dishes can be customised. It is possible to adjust the spice level from mild to spicy, depending on your taste. It allows you to enjoy Indian Cuisine the way you like it.&nbsp;</span></p>"
+    },
+    {
+      "question": "Do I need to book a table in advance before visiting?",
+      "answer": "No, because direct visits are welcome. It is still recommended to book a table online to avoid waiting in busy dinner hours or at weekends.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">No, because direct visits are welcome. It is still recommended to book a table online to avoid waiting in busy dinner hours or at weekends.&nbsp;</span></p>"
+    },
+    {
+      "question": "What kind of dishes can I expect from the best Indian restaurant in Sydney?",
+      "answer": "You can enjoy a variety of dishes, including tasty curries, tandoori specials, vegetarian and non-vegetarian options and snacks like samosa chaat, pani puri, dahi puri, papdi chaat, noodles, basically a journey of Indian street food from Chandni Chowk to Crown Street.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">You can enjoy a variety of dishes, including tasty curries, tandoori specials, vegetarian and non-vegetarian options and snacks like samosa chaat, pani puri, dahi puri, papdi chaat, noodles, basically a journey of Indian street food from Chandni Chowk to Crown Street.&nbsp;</span></p>"
+    },
+    {
+      "question": "Is it possible to share the meal options with two people?",
+      "answer": "Yes, several dishes and platters are perfect for sharing with friends and family during a group meal.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">Yes, several dishes and platters are perfect for sharing with friends and family during a group meal.&nbsp;</span></p>"
+    },
+    {
+      "question": "Are all Indian food items spicy?",
+      "answer": "No, Indian Cuisine is known for its wide variety of spices, but it doesn’t mean that all the items are above the spice tolerance level. There are some most ordered food items with mixed sweet and sour tastes like Dahi Puri, Papdi Chaat, Pani Puri and more.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">No, Indian Cuisine is known for its wide variety of spices, but it doesn’t mean that all the items are above the spice tolerance level. There are some most ordered food items with mixed sweet and sour tastes like Dahi Puri, Papdi Chaat, Pani Puri and more.&nbsp;</span></p>"
+    },
+    {
+      "question": "How to choose a tasty dish if I am new to Indian food?",
+      "answer": "If you are new to Indian Cuisine, start with popular curries, naan and rice dishes. It makes a perfect Indian meal with a touch of every taste you can have together.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">If you are new to Indian Cuisine, start with popular curries, naan and rice dishes. It makes a perfect Indian meal with a touch of every taste you can have together.&nbsp;</span></p>"
+    },
+    {
+      "question": "Can Indian food items be identified by their aroma?",
+      "answer": "Yes, it can be recognised because different spices like cumin, coriander, turmeric and garam masala are used in a certain way, which create distinctive aromas.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">Yes, it can be recognised because different spices like cumin, coriander, turmeric and garam masala are used in a certain way, which create distinctive aromas.</span></p>"
+    },
+    {
+      "question": "Why do people love dining at an Indian restaurant abroad?",
+      "answer": "It is due to the huge variety of taste options available in authentic Indian Cuisine, starting from creamy curries, freshly baked naan, to flavourful rice and interesting appetisers. The welcoming experience gives you a touch of Indian culture with flavourful aromas.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">It is due to the huge variety of taste options available in </span><b>authentic Indian Cuisine, </b><span style=\"font-weight: 400;\">starting from creamy curries, freshly baked naan, to flavourful rice and interesting appetisers. The welcoming experience gives you a touch of Indian culture with flavourful aromas.&nbsp;</span></p>"
+    },
+    {
+      "question": "Do Indian restaurants offer kid-friendly menus?",
+      "answer": "Yes, for kids, it is quite general that they prefer simple flavours with small portions. There are separate food options available for them. It combines French Fries, Fish & Chips, butter chicken and more. This allows families to enjoy dining out while kids still enjoy their preferred meal.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">Yes, for kids, it is quite general that they prefer simple flavours with small portions. There are separate food options available for them. It combines French Fries, Fish &amp; Chips, butter chicken and more. This allows families to enjoy dining out while kids still enjoy their preferred meal.</span></p>"
+    },
+    {
+      "question": "What are some of the most popular Indian food items around the world?",
+      "answer": "Well, some of the most popular Indian food items around the world include Butter Chicken, Samosas, Biryani, Paneer dishes, Chicken tikka masala and distinctive varieties of naan.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">Well, some of the most </span><b>popular Indian food items</b><span style=\"font-weight: 400;\"> around the world include Butter Chicken, Samosas, Biryani, Paneer dishes, Chicken tikka masala and distinctive varieties of naan.&nbsp;</span></p>"
+    },
+    {
+      "question": "In Indian Cuisine, are desserts optional or a part of the meal?",
+      "answer": "Desserts are considered a happy treat after the main dish. Desserts like Gulab Jamun, Rasmalai and Kesar Kulfis share cultural values of the region, while modern dishes like Gulab Jamun with vanilla icecreams are new combinations worthy of trying.",
+      "answerHtml": "<p><span style=\"font-weight: 400;\">Desserts are considered a happy treat after the main dish. Desserts like Gulab Jamun, Rasmalai and Kesar Kulfis share cultural values of the region, while modern dishes like Gulab Jamun with vanilla icecreams are new combinations worthy of trying.</span></p>"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+import { NextResponse } from "next/server";
+import { buildDynamicLlmsTxt } from "@/lib/seo-files.server";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const content = await buildDynamicLlmsTxt();
+  return new NextResponse(content, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "no-store, max-age=0",
+    },
+  });
+}

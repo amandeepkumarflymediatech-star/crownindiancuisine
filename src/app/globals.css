@@ -1,0 +1,412 @@
+@import "tailwindcss";
+
+:root {
+  --brand-gold: #f99a08;
+  --brand-gold-dark: #d98200;
+  --brand-dark: #0d0d0d;
+  --brand-surface: #18181b;
+  --brand-cream: #fffaf2;
+  --text-heading: #141b38;
+  --text-body: #374151;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Roboto", system-ui, -apple-system, sans-serif;
+  color: var(--text-body);
+  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Roboto Slab", Georgia, serif;
+}
+
+.font-playball {
+  font-family: "Playball", cursive, serif;
+}
+
+.font-arizonia {
+  font-family: "Arizonia", cursive, serif;
+}
+
+.font-poppins {
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+/* Clean styling for migrated WordPress / Elementor HTML */
+.wp-prose {
+  color: #374151;
+  line-height: 1.75;
+  font-size: 1.03rem;
+}
+
+.wp-prose h1,
+.wp-prose h2,
+.wp-prose h3,
+.wp-prose h4 {
+  color: #141b38;
+  font-family: "Roboto Slab", Georgia, serif;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.wp-prose h1 { font-size: 2rem; }
+.wp-prose h2 { font-size: 1.55rem; }
+.wp-prose h3 { font-size: 1.25rem; }
+.wp-prose h4 { font-size: 1.1rem; }
+
+.wp-prose p {
+  margin-bottom: 1.1rem;
+}
+
+.wp-prose ul,
+.wp-prose ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.wp-prose ul {
+  list-style-type: disc;
+}
+
+.wp-prose ol {
+  list-style-type: decimal;
+}
+
+.wp-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.wp-prose a {
+  color: #d98200;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wp-prose a:hover {
+  color: #b45309;
+}
+
+.wp-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 1.25rem auto;
+  display: block;
+}
+
+.wp-prose blockquote {
+  border-left: 4px solid #f99a08;
+  background: #fffaf2;
+  padding: 1rem 1.25rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 1.5rem 0;
+  font-style: italic;
+}
+
+.wp-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.wp-prose th,
+.wp-prose td {
+  border: 1px solid #e5e7eb;
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+}
+
+.wp-prose th {
+  background: #fffaf2;
+  color: #141b38;
+  font-weight: 700;
+}
+
+/* Strip Elementor layout quirks when rendering raw WP sections */
+.wp-prose .elementor-section,
+.wp-prose .e-con {
+  margin-bottom: 1.5rem;
+}
+
+.wp-prose .elementor-widget-image-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.wp-prose .elementor-accordion {
+  display: none;
+}
+
+/* Hide legacy WordPress Page Views Count plugin markup inside migrated posts */
+.wp-prose .pvc_stats,
+.wp-prose .pvc_clear,
+.wp-prose .pvc-stats-icon,
+.wp-prose img[src*="page-views-count/ajax-loader"] {
+  display: none !important;
+}
+
+.wp-prose iframe {
+  width: 100%;
+  min-height: 360px;
+  border: 0;
+  border-radius: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+/* CKEditor 5 Admin styling */
+.crown-ckeditor .ck-editor__editable_inline {
+  min-height: 280px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #1f2937;
+}
+
+.crown-ckeditor .ck-editor__editable_inline h1 { font-size: 1.75rem; font-weight: 700; margin: 0.75rem 0; }
+.crown-ckeditor .ck-editor__editable_inline h2 { font-size: 1.4rem; font-weight: 700; margin: 0.65rem 0; }
+.crown-ckeditor .ck-editor__editable_inline h3 { font-size: 1.15rem; font-weight: 700; margin: 0.5rem 0; }
+.crown-ckeditor .ck-editor__editable_inline ul { list-style-type: disc; padding-left: 1.5rem; }
+.crown-ckeditor .ck-editor__editable_inline ol { list-style-type: decimal; padding-left: 1.5rem; }
+
+/* ==========================================
+   PREMIUM CHRISTMAS THEME (Snow, Lights & Santa)
+========================================== */
+#premium-christmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99990;
+  pointer-events: none;
+}
+
+.premium-christmas-garland {
+  position: absolute;
+  left: 0;
+  bottom: -13px;
+  width: 100%;
+  height: 22px;
+  z-index: 99999;
+  pointer-events: none;
+}
+
+.premium-christmas-garland:before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  border-top: 2px solid #b89b5b;
+  border-radius: 50%;
+}
+
+.premium-christmas-bulb {
+  position: absolute;
+  top: 1px;
+  width: 9px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f5d36e;
+  box-shadow: 0 0 8px currentColor, 0 0 15px currentColor;
+  animation: premiumChristmasGlow 1.8s infinite alternate;
+}
+
+.premium-christmas-bulb:nth-child(4n+1) {
+  background: #ed3945;
+  color: #ed3945;
+}
+
+.premium-christmas-bulb:nth-child(4n+2) {
+  background: #42c98b;
+  color: #42c98b;
+  animation-delay: 0.5s;
+}
+
+.premium-christmas-bulb:nth-child(4n+3) {
+  background: #f5d36e;
+  color: #f5d36e;
+  animation-delay: 0.9s;
+}
+
+.premium-christmas-bulb:nth-child(4n+4) {
+  background: #5bbcf1;
+  color: #5bbcf1;
+  animation-delay: 0.3s;
+}
+
+@keyframes premiumChristmasGlow {
+  from {
+    opacity: 0.55;
+    filter: brightness(0.8);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+}
+
+#premium-floating-santa {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  width: 115px;
+  z-index: 999999;
+  pointer-events: none;
+  animation: santaFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 15px rgba(0, 0, 0, 0.22));
+}
+
+#premium-floating-santa svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+@keyframes santaFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+.santa-glow {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  background: rgba(255, 207, 104, 0.17);
+  filter: blur(20px);
+  z-index: -1;
+}
+
+.santa-snow {
+  position: absolute;
+  color: #ffffff;
+  font-size: 15px;
+  animation: santaSnow 3s linear infinite;
+  text-shadow: 0 0 8px #ffffff;
+}
+
+.santa-snow.one {
+  left: 0;
+  top: 10%;
+}
+
+.santa-snow.two {
+  right: 0;
+  top: 30%;
+  animation-delay: 1s;
+}
+
+.santa-snow.three {
+  left: 15%;
+  top: 55%;
+  animation-delay: 1.8s;
+}
+
+@keyframes santaSnow {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.7);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px) scale(1.2);
+  }
+}
+
+@media (max-width: 767px) {
+  .premium-christmas-bulb {
+    width: 6px;
+    height: 9px;
+  }
+  .premium-christmas-garland {
+    bottom: -10px;
+  }
+  #premium-floating-santa {
+    width: 82px;
+    right: 12px;
+    bottom: 85px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-christmas-bulb,
+  #premium-floating-santa,
+  .santa-snow,
+  .floating-buttons a {
+    animation: none !important;
+  }
+}
+
+/* ==========================================
+   FLOATING LEFT ACTION PILLS
+========================================== */
+.floating-buttons {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  text-align: left;
+  z-index: 999999;
+}
+
+.floating-buttons a {
+  display: block;
+  background-color: #000000;
+  color: #ffffff;
+  padding: 10px 15px;
+  border-radius: 100px;
+  cursor: pointer;
+  text-decoration: none;
+  margin-bottom: 10px;
+  animation: blinkShadowAnimation 1s infinite;
+  text-align: center;
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.floating-buttons a:hover {
+  background-color: #f99a08;
+  color: #000000;
+}
+
+.floating-buttons a:last-child {
+  margin-bottom: 0;
+}
+
+@keyframes blinkShadowAnimation {
+  50% {
+    box-shadow: 0 0 15px #f99a08;
+  }
+}
+
+@media (max-width: 767px) {
+  .floating-buttons {
+    bottom: 14px;
+    left: 12px;
+  }
+
+  .floating-buttons a {
+    padding: 8px 13px;
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+}

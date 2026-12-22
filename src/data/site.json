@@ -1,0 +1,123 @@
+{
+  "name": "Crown Indian Cuisine",
+  "tagline": "Authentic Indian Restaurant in Wollongong",
+  "url": "https://crownindiancuisine.com.au",
+  "phone": "0242505674",
+  "phoneDisplay": "+61 2 4250 5674",
+  "email": "crowncuisineindia@gmail.com",
+  "address": "316 Crown St, Wollongong NSW 2500, Australia",
+  "hours": [
+    {
+      "days": "Monday To Friday",
+      "slots": [
+        "11:30am to 3:00pm",
+        "4:30pm to 9:30pm"
+      ]
+    },
+    {
+      "days": "Saturday & Sunday",
+      "slots": [
+        "9:00am to 3:00pm",
+        "4:30pm to 9:30pm"
+      ]
+    }
+  ],
+  "orderOnlineUrl": "https://crown-indian-cuisine.square.site/",
+  "googleMapsEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3291.045954944177!2d150.8873109!3d-34.425587799999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b13199dc60bbbd1%3A0x31d0479c7911a84e!2sCrown%20Indian%20Cuisine!5e0!3m2!1sen!2sin!4v1797848911537!5m2!1sen!2sin",
+  "logo": "/media/wp-content/uploads/2023/11/logonrew-1.png",
+  "favicon": "/media/wp-content/uploads/2024/02/criown.png",
+  "analytics": {
+    "gtmIds": [
+      "GTM-54MK6KJN"
+    ],
+    "ga4Ids": [
+      "G-E5R2KB3K03"
+    ]
+  },
+  "googleSiteVerification": "iUU8r0YBymFEtUojF88EmGWyFdWOJiRsG_Z9o0AO4mY",
+  "socials": [
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/crownindiancuisine/"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/crown.indiancuisine/"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@CrownIndianCuisine"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About Us",
+      "href": "/about-us/"
+    },
+    {
+      "label": "Our Menu",
+      "href": "/our-menu/"
+    },
+    {
+      "label": "Offers",
+      "href": "/offers/"
+    },
+    {
+      "label": "Gallery",
+      "href": "/gallery/"
+    },
+    {
+      "label": "Blog",
+      "href": "/blog/"
+    },
+    {
+      "label": "Catering",
+      "href": "/catering/"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/contact-us/"
+    }
+  ],
+  "footerQuickLinks": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "About Us",
+      "href": "/about-us/"
+    },
+    {
+      "label": "Our Menu",
+      "href": "/our-menu/"
+    },
+    {
+      "label": "Catering",
+      "href": "/catering/"
+    },
+    {
+      "label": "Book A Table",
+      "href": "/book-a-table/"
+    },
+    {
+      "label": "Contact Us",
+      "href": "/contact-us/"
+    }
+  ],
+  "promoPopup": {
+    "id": "pum-1233",
+    "title": "Bottomless Brunch & Dinner",
+    "highlight": "Doing Bottomless Brunch & Dinner for $65 pp with endless beers and in-house wine!",
+    "timings": [
+      "Monday To Friday: Lunch 11:30 am – 3:00 pm | Dinner 4:30 pm – 9:30 pm",
+      "Saturday & Sunday: Breakfast 9:00 am – 11:30 am | Lunch 11:30 am – 3:00 pm | Dinner 4:30 pm – 9:30 pm"
+    ],
+    "ctaLabel": "Book A Table",
+    "ctaHref": "/book-a-table/"
+  }
+}
