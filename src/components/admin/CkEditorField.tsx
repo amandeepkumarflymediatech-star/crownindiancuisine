@@ -43,7 +43,13 @@ class LocalUploadAdapter {
       method: "POST",
       body: fd,
     });
-    const data = await res.json();
+    const raw = await res.text();
+    let data: { url?: string; error?: string } = {};
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error(`Upload failed (HTTP ${res.status})`);
+    }
     if (!res.ok || !data.url) {
       throw new Error(data.error || "Upload failed");
     }

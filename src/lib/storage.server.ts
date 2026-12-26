@@ -118,7 +118,7 @@ export function getStorageStatusSummary(): StorageStatusSummary {
     driver: "local",
     configured: true,
     publicBaseUrl: "/media/uploads",
-    target: "public/media/uploads",
+    target: process.env.UPLOAD_DIR?.trim() || "public/media/uploads",
   };
 }
 
@@ -128,12 +128,15 @@ async function uploadToLocal(
   month: string,
   fileName: string
 ): Promise<UploadStorageResult> {
-  const relDir = path.join("media", "uploads", year, month);
-  const absDir = path.join(process.cwd(), "public", relDir);
+  const customRoot = process.env.UPLOAD_DIR?.trim();
+  const baseDir = customRoot
+    ? path.resolve(customRoot)
+    : path.join(process.cwd(), "public", "media", "uploads");
+  const absDir = path.join(baseDir, year, month);
   await fs.mkdir(absDir, { recursive: true });
   await fs.writeFile(path.join(absDir, fileName), input.buffer);
 
-  const publicUrl = `/${relDir.replace(/\\/g, "/")}/${fileName}`;
+  const publicUrl = `/media/uploads/${year}/${month}/${fileName}`;
   return {
     url: publicUrl,
     driver: "local",

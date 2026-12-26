@@ -22,7 +22,7 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { BlogViewCounter } from "@/components/BlogViewCounter";
 
 export const dynamicParams = true;
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export async function generateStaticParams() {
   return getAllRootSlugs().map((slug) => ({ slug }));
@@ -526,15 +526,14 @@ export default async function RootSlugPage({
 
             {/* Right Article Column (66.7% matching live elementor-438 4ecf949) */}
             <div className="lg:col-span-8 order-1 lg:order-2 space-y-6">
-              {post.featuredImage && (
-                <div className="overflow-hidden rounded-[10px] shadow-[0_0_10px_0_rgba(0,0,0,0.14)] bg-gray-100">
-                  <img
-                    src={post.featuredImage}
-                    alt={post.featuredAlt || post.title}
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-              )}
+              {/* Blog Featured Image */}
+              <div className="overflow-hidden rounded-[10px] shadow-[0_0_10px_0_rgba(0,0,0,0.14)] bg-gray-100">
+                <img
+                  src={post.featuredImage || "/media/wp-content/uploads/2023/11/logonrew-1.png"}
+                  alt={post.featuredAlt || post.title}
+                  className="w-full h-auto max-h-[540px] object-cover"
+                />
+              </div>
 
               <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 border-b border-gray-100 pb-4">
                 <BlogViewCounter
@@ -607,7 +606,7 @@ export default async function RootSlugPage({
                   >
                     <Link href={rp.route} className="block aspect-[20/11] bg-gray-100 overflow-hidden">
                       <img
-                        src={rp.featuredImage}
+                        src={rp.featuredImage || "/media/wp-content/uploads/2023/11/logonrew-1.png"}
                         alt={rp.featuredAlt || rp.title}
                         loading="lazy"
                         className="w-full h-full object-cover"

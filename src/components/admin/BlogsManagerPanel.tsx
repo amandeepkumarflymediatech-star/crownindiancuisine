@@ -201,14 +201,27 @@ export function BlogsManagerPanel({
           jsonLdRaw: form.jsonLdRaw,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        showToast("err", data.error || "Failed to save blog.");
+      const raw = await res.text();
+      let data: { ok?: boolean; id?: number; slug?: string; error?: string } = {};
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        data = {
+          error: `Save failed (HTTP ${res.status}): ${raw.slice(0, 140) || "Invalid server response"}`,
+        };
+      }
+      if (!res.ok || !data.slug) {
+        showToast("err", data.error || `Failed to save blog (HTTP ${res.status}).`);
       } else {
         showToast("ok", `Saved blog "/${data.slug}/"!`);
         await onReload();
         await loadPost(data.slug, false);
       }
+    } catch (err) {
+      showToast(
+        "err",
+        err instanceof Error ? err.message : "Network error while saving blog."
+      );
     } finally {
       setSaving(false);
     }
@@ -285,16 +298,26 @@ export function BlogsManagerPanel({
               <button
                 type="button"
                 onClick={() => loadPost(p.slug)}
-                className="flex-1 min-w-0 text-left cursor-pointer"
+                className="flex-1 min-w-0 flex items-center gap-2.5 text-left cursor-pointer"
               >
-                <p className="text-sm font-semibold text-[#141b38] line-clamp-2">
-                  {p.title}
-                </p>
-                <div className="flex items-center gap-2 text-[11px] text-gray-500 mt-0.5">
-                  <span className="truncate">/{p.slug}/</span>
-                  <span className="inline-flex items-center gap-1 text-[#d98200] font-semibold shrink-0">
-                    <Eye className="w-3 h-3" /> {(p.viewCount || 0).toLocaleString()}
-                  </span>
+                <img
+                  src={p.featuredImage || "/media/wp-content/uploads/2023/11/logonrew-1.png"}
+                  alt={p.title}
+                  onError={(e) => {
+                    e.currentTarget.src = "/media/wp-content/uploads/2023/11/logonrew-1.png";
+                  }}
+                  className="w-12 h-9 rounded-md object-cover bg-gray-100 border border-gray-200 shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-[#141b38] line-clamp-2">
+                    {p.title}
+                  </p>
+                  <div className="flex items-center gap-2 text-[11px] text-gray-500 mt-0.5">
+                    <span className="truncate">/{p.slug}/</span>
+                    <span className="inline-flex items-center gap-1 text-[#d98200] font-semibold shrink-0">
+                      <Eye className="w-3 h-3" /> {(p.viewCount || 0).toLocaleString()}
+                    </span>
+                  </div>
                 </div>
               </button>
               <div className="flex items-center gap-1 shrink-0">
@@ -413,11 +436,17 @@ export function BlogsManagerPanel({
             label="Featured Image (URL or Local Upload)"
             value={form.featuredImage}
             onChange={(url) =>
-              setForm((f) => ({
-                ...f,
-                featuredImage: url,
-                ogImage: f.ogImage || url,
-              }))
+              setForm((f) => {
+                const prevImg = f.featuredImage;
+                const defaultLogo = "/media/wp-content/uploads/2023/11/logonrew-1.png";
+                const shouldSyncOg =
+                  !f.ogImage || f.ogImage === prevImg || f.ogImage === defaultLogo;
+                return {
+                  ...f,
+                  featuredImage: url,
+                  ogImage: shouldSyncOg ? url : f.ogImage,
+                };
+              })
             }
             placeholder="/media/uploads/..."
             onNotify={showToast}

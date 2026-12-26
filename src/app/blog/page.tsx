@@ -8,12 +8,12 @@ import { BlogListClient } from "@/components/BlogListClient";
 
 const staticPage = getPageBySlug("blog")!;
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const page = (await fetchPageFromDb("blog")) || staticPage;
   return buildMetadata(page.seo, "/blog/");
 }
-
-export const revalidate = 60;
 
 export default async function BlogPage() {
   const [postsIndex, taxonomies] = await Promise.all([

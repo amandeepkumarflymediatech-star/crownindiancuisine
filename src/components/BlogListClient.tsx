@@ -110,9 +110,12 @@ export function BlogListClient({
               className="block w-full aspect-[20/11] bg-gray-100 overflow-hidden"
             >
               <img
-                src={post.featuredImage}
+                src={post.featuredImage || "/media/wp-content/uploads/2023/11/logonrew-1.png"}
                 alt={post.featuredAlt || post.title}
                 loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.src = "/media/wp-content/uploads/2023/11/logonrew-1.png";
+                }}
                 className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300"
               />
             </Link>

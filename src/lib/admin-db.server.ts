@@ -1,6 +1,15 @@
 import type { ResultSetHeader, RowDataPacket } from "mysql2/promise";
 import { getMysqlTargetInfo, getPool, isDatabaseConfigured } from "./db";
 import { getStorageStatusSummary } from "./storage.server";
+
+function useMysqlContent(): boolean {
+  return isDatabaseConfigured() && process.env.USE_MYSQL_CONTENT !== "false";
+}
+
+function truncateStr(val: string, maxLen: number): string {
+  const s = (val || "").trim();
+  return s.length > maxLen ? s.slice(0, maxLen) : s;
+}
 import { ensureMysqlReady } from "./mysql-bootstrap.server";
 import {
   deletePageJson,
@@ -39,7 +48,7 @@ export async function ensureSiteSettingsTable(): Promise<void> {
 }
 
 export async function fetchGlobalScriptsFromDb(): Promise<GlobalScriptsConfig> {
-  if (!isDatabaseConfigured()) {
+  if (!useMysqlContent()) {
     return readGlobalScriptsJson();
   }
   try {
@@ -71,8 +80,22 @@ export async function saveGlobalScriptsToDb(
     headerScripts: cfg.headerScripts || "",
     footerScripts: cfg.footerScripts || "",
   };
-  if (!isDatabaseConfigured()) {
+  if (!useMysqlContent()) {
     writeGlobalScriptsJson(payload);
+    if (isDatabaseConfigured()) {
+      try {
+        await ensureMysqlReady();
+        const pool = getPool();
+        await pool.execute(
+          `INSERT INTO site_settings (setting_key, setting_value)
+           VALUES ('global_scripts', ?)
+           ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)`,
+          [JSON.stringify(payload)]
+        );
+      } catch {
+        // best-effort MySQL sync when USE_MYSQL_CONTENT=false
+      }
+    }
     return { ...payload, updatedAt: new Date().toISOString() };
   }
   await ensureMysqlReady();
@@ -83,6 +106,11 @@ export async function saveGlobalScriptsToDb(
      ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)`,
     [JSON.stringify(payload)]
   );
+  try {
+    writeGlobalScriptsJson(payload);
+  } catch {
+    // ignore read-only FS in serverless
+  }
   return { ...payload, updatedAt: new Date().toISOString() };
 }
 
@@ -104,11 +132,7 @@ export interface PostWriteInput {
   seo: PageSeo;
 }
 
-export async function upsertPostInDb(input: PostWriteInput): Promise<number> {
-  if (!isDatabaseConfigured()) {
-    return upsertPostJson(input);
-  }
-
+async function upsertPostToMysql(input: PostWriteInput): Promise<number> {
   await ensureMysqlReady();
   const pool = getPool();
   const nowSql = new Date().toISOString().slice(0, 19).replace("T", " ");
@@ -117,7 +141,7 @@ export async function upsertPostInDb(input: PostWriteInput): Promise<number> {
     publishedSql = new Date(input.date).toISOString().slice(0, 19).replace("T", " ");
   }
   const hasExplicitDate = Boolean(input.date && !Number.isNaN(Date.parse(input.date)));
-  const words = input.articleHtml
+  const words = (input.articleHtml || "")
     .replace(/<[^>]+>/g, " ")
     .trim()
     .split(/\s+/)
@@ -126,13 +150,22 @@ export async function upsertPostInDb(input: PostWriteInput): Promise<number> {
     input.readingMinutes && input.readingMinutes > 0
       ? Math.round(input.readingMinutes)
       : Math.max(1, Math.ceil(words / 220));
-  const route = `/${input.slug}/`;
+  const safeSlug = truncateStr(input.slug, 185).replace(/-+$/g, "") || "blog-post";
+  const route = truncateStr(`/${safeSlug}/`, 250);
 
   let postId = input.id;
-  if (!postId) {
+  if (postId) {
+    const [conflictRows] = await pool.query<RowDataPacket[]>(
+      "SELECT id FROM posts WHERE slug = ? AND id <> ? LIMIT 1",
+      [safeSlug, postId]
+    );
+    if (conflictRows[0]) {
+      throw new Error(`A different blog post already uses the slug "/${safeSlug}/".`);
+    }
+  } else {
     const [existingSlug] = await pool.query<RowDataPacket[]>(
       "SELECT id FROM posts WHERE slug = ? LIMIT 1",
-      [input.slug]
+      [safeSlug]
     );
     if (existingSlug[0]) {
       postId = Number(existingSlug[0].id);
@@ -175,14 +208,14 @@ export async function upsertPostInDb(input: PostWriteInput): Promise<number> {
        ${hasExplicitDate ? "published_at = VALUES(published_at), " : ""}${hasViewCount ? "view_count = VALUES(view_count), " : ""}${hasFaqs ? "faqs_json = VALUES(faqs_json), " : ""}seo_json = VALUES(seo_json), modified_at = VALUES(modified_at)`,
     [
       postId,
-      input.slug,
+      safeSlug,
       route,
-      input.title,
-      input.excerpt,
-      input.articleHtml,
-      input.featuredImage,
-      input.featuredAlt || input.title,
-      input.authorName || "Crown Indian Cuisine",
+      truncateStr(input.title, 495),
+      input.excerpt || "",
+      input.articleHtml || "",
+      truncateStr(input.featuredImage, 495),
+      truncateStr(input.featuredAlt || input.title, 495),
+      truncateStr(input.authorName || "Crown Indian Cuisine", 185),
       readingMinutes,
       viewCountVal,
       JSON.stringify(cleanFaqs),
@@ -192,24 +225,34 @@ export async function upsertPostInDb(input: PostWriteInput): Promise<number> {
     ]
   );
 
-  // Sync categories
+  // Sync categories (only valid category IDs so FK constraints never fail)
   await pool.execute("DELETE FROM post_categories WHERE post_id = ?", [postId]);
-  for (const catId of input.categoryIds) {
-    await pool.execute(
-      "INSERT IGNORE INTO post_categories (post_id, category_id) VALUES (?, ?)",
-      [postId, catId]
+  if (input.categoryIds.length > 0) {
+    const [validCats] = await pool.query<RowDataPacket[]>(
+      "SELECT id FROM categories"
     );
+    const validCatSet = new Set(validCats.map((c) => Number(c.id)));
+    for (const catId of input.categoryIds) {
+      if (!validCatSet.has(Number(catId))) continue;
+      await pool.execute(
+        "INSERT IGNORE INTO post_categories (post_id, category_id) VALUES (?, ?)",
+        [postId, catId]
+      );
+    }
   }
 
   // Sync tags
   await pool.execute("DELETE FROM post_tags WHERE post_id = ?", [postId]);
   for (const rawName of input.tagNames) {
-    const cleanName = rawName.trim();
+    const cleanName = truncateStr(rawName, 240);
     if (!cleanName) continue;
-    const tagSlug = cleanName
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-|-$/g, "");
+    const tagSlug = truncateStr(
+      cleanName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, ""),
+      180
+    );
     if (!tagSlug) continue;
 
     const [existing] = await pool.query<RowDataPacket[]>(
@@ -231,9 +274,9 @@ export async function upsertPostInDb(input: PostWriteInput): Promise<number> {
           tagId,
           tagSlug,
           cleanName,
-          `/tag/${tagSlug}/`,
-          `${cleanName} | Crown Indian Cuisine`,
-          `https://crownindiancuisine.com.au/tag/${tagSlug}/`,
+          truncateStr(`/tag/${tagSlug}/`, 250),
+          truncateStr(`${cleanName} | Crown Indian Cuisine`, 250),
+          truncateStr(`https://crownindiancuisine.com.au/tag/${tagSlug}/`, 495),
         ]
       );
     }
@@ -247,11 +290,45 @@ export async function upsertPostInDb(input: PostWriteInput): Promise<number> {
   return postId;
 }
 
+export async function upsertPostInDb(input: PostWriteInput): Promise<number> {
+  if (!useMysqlContent()) {
+    const jsonPostId = upsertPostJson(input);
+    if (isDatabaseConfigured()) {
+      try {
+        await upsertPostToMysql({ ...input, id: input.id || jsonPostId });
+      } catch {
+        // best-effort MySQL sync when serving content from JSON store
+      }
+    }
+    return jsonPostId;
+  }
+
+  const postId = await upsertPostToMysql(input);
+  try {
+    upsertPostJson({ ...input, id: postId });
+  } catch {
+    // ignore read-only FS in serverless
+  }
+  return postId;
+}
+
 export async function deletePostInDb(
   id: number
 ): Promise<{ ok: boolean; slug?: string }> {
-  if (!isDatabaseConfigured()) {
-    return deletePostJson(id);
+  if (!useMysqlContent()) {
+    const jsonRes = deletePostJson(id);
+    if (isDatabaseConfigured()) {
+      try {
+        await ensureMysqlReady();
+        const pool = getPool();
+        await pool.execute("DELETE FROM post_categories WHERE post_id = ?", [id]);
+        await pool.execute("DELETE FROM post_tags WHERE post_id = ?", [id]);
+        await pool.execute("DELETE FROM posts WHERE id = ?", [id]);
+      } catch {
+        // best-effort sync
+      }
+    }
+    return jsonRes;
   }
   await ensureMysqlReady();
   const pool = getPool();
@@ -266,6 +343,11 @@ export async function deletePostInDb(
   );
   await pool.execute("DELETE FROM post_categories WHERE post_id = ?", [id]);
   await pool.execute("DELETE FROM post_tags WHERE post_id = ?", [id]);
+  try {
+    deletePostJson(id);
+  } catch {
+    // ignore read-only FS
+  }
   return { ok: res.affectedRows > 0, slug };
 }
 
@@ -279,7 +361,7 @@ export async function fetchAllPagesForAdmin(): Promise<
     modified: string;
   }[]
 > {
-  if (!isDatabaseConfigured()) {
+  if (!useMysqlContent()) {
     return Object.values(readAllPagesJson())
       .map((p) => ({
         id: p.id,
@@ -310,8 +392,22 @@ export async function updatePageSeoInDb(
   slug: string,
   seo: PageSeo
 ): Promise<boolean> {
-  if (!isDatabaseConfigured()) {
-    return updatePageSeoJson(slug, seo);
+  if (!useMysqlContent()) {
+    const ok = updatePageSeoJson(slug, seo);
+    if (ok && isDatabaseConfigured()) {
+      try {
+        await ensureMysqlReady();
+        const pool = getPool();
+        const nowSql = new Date().toISOString().slice(0, 19).replace("T", " ");
+        await pool.execute<ResultSetHeader>(
+          "UPDATE pages SET seo_json = ?, modified_at = ? WHERE slug = ?",
+          [JSON.stringify(seo), nowSql, slug]
+        );
+      } catch {
+        // best-effort sync
+      }
+    }
+    return ok;
   }
   await ensureMysqlReady();
   const pool = getPool();
@@ -320,6 +416,11 @@ export async function updatePageSeoInDb(
     "UPDATE pages SET seo_json = ?, modified_at = ? WHERE slug = ?",
     [JSON.stringify(seo), nowSql, slug]
   );
+  try {
+    updatePageSeoJson(slug, seo);
+  } catch {
+    // ignore read-only FS
+  }
   return res.affectedRows > 0;
 }
 
@@ -332,7 +433,7 @@ export async function fetchAllPageFaqsForAdmin(): Promise<
     faqs: PageFaq[];
   }[]
 > {
-  if (!isDatabaseConfigured()) {
+  if (!useMysqlContent()) {
     return Object.values(readAllPagesJson())
       .map((p) => ({
         id: p.id,
@@ -370,8 +471,35 @@ export async function updatePageFaqsInDb(
     answerHtml: (f.answerHtml || `<p>${f.answer}</p>`).trim(),
   }));
 
-  if (!isDatabaseConfigured()) {
-    return updatePageFaqsJson(slug, cleanFaqs);
+  if (!useMysqlContent()) {
+    const res = updatePageFaqsJson(slug, cleanFaqs);
+    if (res.ok && isDatabaseConfigured()) {
+      try {
+        await ensureMysqlReady();
+        const pool = getPool();
+        const [rows] = await pool.query<RowDataPacket[]>(
+          "SELECT seo_json FROM pages WHERE slug = ? LIMIT 1",
+          [slug]
+        );
+        const currentSeo: PageSeo = rows[0]
+          ? typeof rows[0].seo_json === "string"
+            ? JSON.parse(rows[0].seo_json)
+            : rows[0].seo_json || {}
+          : ({} as PageSeo);
+        const nextSeo = {
+          ...currentSeo,
+          jsonLd: syncFaqJsonLd(currentSeo.jsonLd, cleanFaqs),
+        };
+        const nowSql = new Date().toISOString().slice(0, 19).replace("T", " ");
+        await pool.execute(
+          "UPDATE pages SET faqs_json = ?, seo_json = ?, modified_at = ? WHERE slug = ?",
+          [JSON.stringify(cleanFaqs), JSON.stringify(nextSeo), nowSql, slug]
+        );
+      } catch {
+        // best-effort sync
+      }
+    }
+    return res;
   }
   await ensureMysqlReady();
   const pool = getPool();
@@ -394,6 +522,11 @@ export async function updatePageFaqsInDb(
     "UPDATE pages SET faqs_json = ?, seo_json = ?, modified_at = ? WHERE slug = ?",
     [JSON.stringify(cleanFaqs), JSON.stringify(nextSeo), nowSql, slug]
   );
+  try {
+    updatePageFaqsJson(slug, cleanFaqs);
+  } catch {
+    // ignore read-only FS
+  }
   return { ok: true, route: row.route as string };
 }
 

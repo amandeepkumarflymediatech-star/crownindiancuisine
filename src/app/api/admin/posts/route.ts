@@ -52,19 +52,22 @@ export async function POST(request: Request) {
       jsonLdRaw?: string;
     };
 
-    const title = (body.title || "").trim();
-    const rawSlug = (body.slug || title)
+    const rawTitle = (body.title || "").trim();
+    const rawSlug = (body.slug || rawTitle)
       .toLowerCase()
       .replace(/[^a-z0-9-]+/g, "-")
       .replace(/-+/g, "-")
-      .replace(/^-|-$/g, "");
+      .replace(/^-|-$/g, "")
+      .slice(0, 180)
+      .replace(/-+$/g, "");
 
-    if (!title || !rawSlug) {
+    if (!rawTitle || !rawSlug) {
       return NextResponse.json(
         { error: "Title and valid slug are required." },
         { status: 400 }
       );
     }
+    const title = rawTitle;
 
     let jsonLd: Record<string, unknown>[] = [];
     if (body.jsonLdRaw?.trim()) {
@@ -142,10 +145,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, id: postId, slug: rawSlug });
   } catch (err) {
     console.error("[Admin Posts POST Error]", err);
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : "Failed to save blog post." },
-      { status: 500 }
-    );
+    const msg =
+      err instanceof Error ? err.message : "Failed to save blog post.";
+    const status = msg.includes("already uses the slug") ? 409 : 500;
+    return NextResponse.json({ error: msg }, { status });
   }
 }
 

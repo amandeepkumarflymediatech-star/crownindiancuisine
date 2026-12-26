@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Upload, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Upload, X, AlertCircle } from "lucide-react";
 
 export function ImageUploadField({
   label,
@@ -17,6 +17,11 @@ export function ImageUploadField({
   onNotify?: (type: "ok" | "err", text: string) => void;
 }) {
   const [uploading, setUploading] = useState(false);
+  const [imgBroken, setImgBroken] = useState(false);
+
+  useEffect(() => {
+    setImgBroken(false);
+  }, [value]);
 
   async function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -29,15 +34,27 @@ export function ImageUploadField({
         method: "POST",
         body: fd,
       });
-      const data = await res.json();
+      const raw = await res.text();
+      let data: { ok?: boolean; url?: string; error?: string } = {};
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        data = {
+          error: `Upload failed (HTTP ${res.status}): ${raw.slice(0, 120) || "Invalid server response"}`,
+        };
+      }
       if (!res.ok || !data.url) {
-        onNotify?.("err", data.error || "Image upload failed.");
+        onNotify?.("err", data.error || `Image upload failed (HTTP ${res.status}).`);
       } else {
+        setImgBroken(false);
         onChange(data.url);
         onNotify?.("ok", `Uploaded ${data.url}`);
       }
-    } catch {
-      onNotify?.("err", "Network error during image upload.");
+    } catch (err) {
+      onNotify?.(
+        "err",
+        err instanceof Error ? err.message : "Network error during image upload."
+      );
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -57,7 +74,7 @@ export function ImageUploadField({
         />
         <label className="inline-flex items-center justify-center gap-1.5 bg-[#0d0d0d] hover:bg-black text-[#f99a08] text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer shrink-0">
           <Upload className="w-3.5 h-3.5" />
-          {uploading ? "Uploading..." : "Upload Image"}
+          {uploading ? "Uploading..." : "Upload Local"}
           <input
             type="file"
             accept="image/*"
@@ -73,11 +90,21 @@ export function ImageUploadField({
             <img
               src={value}
               alt={label}
-              className="w-14 h-10 rounded-lg object-cover bg-gray-100 shrink-0"
+              onLoad={() => setImgBroken(false)}
+              onError={() => setImgBroken(true)}
+              className="w-16 h-12 rounded-lg object-cover bg-gray-100 shrink-0"
             />
-            <span className="text-[11px] text-gray-500 font-mono truncate">
-              {value}
-            </span>
+            <div className="min-w-0">
+              <span className="block text-[11px] text-gray-500 font-mono truncate">
+                {value}
+              </span>
+              {imgBroken && (
+                <span className="inline-flex items-center gap-1 text-[11px] text-red-600 font-medium mt-0.5">
+                  <AlertCircle className="w-3 h-3 shrink-0" />
+                  Preview failed to load — verify URL/storage
+                </span>
+              )}
+            </div>
           </div>
           <button
             type="button"

@@ -47,6 +47,7 @@ export interface PostSummaryItem {
   route: string;
   title: string;
   date: string;
+  featuredImage?: string;
   viewCount?: number;
   categories: CategoryOption[];
   seoTitle: string;
