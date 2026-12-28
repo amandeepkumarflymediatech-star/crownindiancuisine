@@ -89,7 +89,7 @@ export function SiteFooter({ siteConfig = defaultSite }: { siteConfig?: SiteConf
                 About Us
               </h3>
               <p className="text-sm text-white/95 leading-relaxed">
-                At Crown Indian Restaurant, you are welcome to indulge in the authentic
+                At Crown Indian Cuisine, you are welcome to indulge in the authentic
                 delights of Indian cuisine in the heart of Wollongong.
               </p>
             </div>

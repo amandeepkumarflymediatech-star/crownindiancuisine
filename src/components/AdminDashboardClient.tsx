@@ -232,7 +232,7 @@ export function AdminDashboardClient() {
     return (
       <div className="min-h-screen flex items-center justify-center p-4 bg-[#f4f5f7]">
         <div className="max-w-lg w-full p-8 bg-amber-50 border border-amber-200 rounded-2xl text-center space-y-3">
-          <Lock className="w-10 h-10 text-[#d98200] mx-auto" />
+          <Lock className="w-10 h-10 text-[#a15000] mx-auto" />
           <h1 className="text-2xl font-bold text-[#141b38]">Admin Password Required</h1>
           <p className="text-sm text-gray-700">
             Set <code className="bg-white px-1.5 py-0.5 rounded border">ADMIN_PASSWORD</code>{" "}

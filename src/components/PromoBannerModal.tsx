@@ -1,15 +1,27 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { site as defaultSite, type SiteConfig } from "@/lib/site";
 
+const SUPPRESSED_PATHS = ["/book-a-table", "/karva-chauth-book-a-table", "/contact-us"];
+const STORAGE_KEY = "crown_promo_dismissed_v2";
+
 export function PromoBannerModal({ siteConfig = defaultSite }: { siteConfig?: SiteConfig }) {
   const site = siteConfig;
+  const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
 
+  const isSuppressed = SUPPRESSED_PATHS.some((p) => pathname.startsWith(p));
+
   useEffect(() => {
+    if (isSuppressed) {
+      setOpen(false);
+      return;
+    }
     try {
-      const dismissed = sessionStorage.getItem("crown_promo_dismissed");
+      const dismissed = localStorage.getItem(STORAGE_KEY);
       if (!dismissed) {
         const timer = setTimeout(() => setOpen(true), 1200);
         return () => clearTimeout(timer);
@@ -17,7 +29,7 @@ export function PromoBannerModal({ siteConfig = defaultSite }: { siteConfig?: Si
     } catch {
       // ignore storage errors
     }
-  }, []);
+  }, [isSuppressed]);
 
   useEffect(() => {
     if (!open) return;
@@ -31,13 +43,13 @@ export function PromoBannerModal({ siteConfig = defaultSite }: { siteConfig?: Si
   const close = () => {
     setOpen(false);
     try {
-      sessionStorage.setItem("crown_promo_dismissed", "1");
+      localStorage.setItem(STORAGE_KEY, "1");
     } catch {
       // ignore
     }
   };
 
-  if (!open) return null;
+  if (!open || isSuppressed) return null;
 
   const headline =
     site.promoPopup?.highlight ||
@@ -100,9 +112,24 @@ export function PromoBannerModal({ siteConfig = defaultSite }: { siteConfig?: Si
             Don&rsquo;t miss Gulab Jamun for dessert.
           </p>
 
-          <p className="text-black text-[15px] sm:text-[16px] font-semibold">
-            Note: A 1.6% surcharge applies to card payments
-          </p>
+          <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/book-a-table/"
+              onClick={close}
+              className="inline-block font-poppins text-[14px] font-semibold bg-black hover:bg-[#a15000] text-white rounded-[50px] px-6 py-2.5 transition-colors"
+            >
+              Book A Table
+            </Link>
+            <a
+              href={site.orderOnlineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={close}
+              className="inline-block font-poppins text-[14px] font-semibold bg-[#f99a08] hover:bg-black text-black hover:text-white rounded-[50px] px-6 py-2.5 transition-colors"
+            >
+              Order Online
+            </a>
+          </div>
         </div>
       </div>
     </div>

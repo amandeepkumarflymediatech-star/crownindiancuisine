@@ -210,8 +210,8 @@ export default async function RootSlugPage({
               <h2 className="font-playball text-[34px] md:text-[50px] font-medium text-black leading-tight">
                 Indulge in Festive Favorites
               </h2>
-              <p className="font-poppins text-2xl sm:text-3xl font-bold text-[#d98200] mt-2">
-                Only $22!
+              <p className="font-poppins text-2xl sm:text-3xl font-bold text-[#a15000] mt-2">
+                From $22!
               </p>
               <ElementorDivider align="center" variant="dark" />
 
@@ -221,7 +221,7 @@ export default async function RootSlugPage({
                     key={course.title}
                     className="bg-white rounded-[10px] shadow-[0_0_10px_0_rgba(249,154,8,0.45)] p-6 text-center font-poppins border border-amber-200/70"
                   >
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#d98200] mb-2">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#a15000] mb-2">
                       {course.subtitle}
                     </p>
                     <h3 className="text-lg font-semibold text-black leading-snug">
@@ -253,12 +253,32 @@ export default async function RootSlugPage({
     if (slug === "fathers-day-special") {
       return (
         <>
-          <section className="w-full bg-black overflow-hidden">
-            <img
-              src="/media/wp-content/uploads/2025/09/crown-mobile-web.png"
-              alt="Father's Day Special at Crown Indian Cuisine"
-              className="w-full max-h-[720px] object-cover mx-auto"
-            />
+          <PageHeaderBanner
+            title="Father's Day Special"
+            subtitle="Seasonal family feast & specialty platter at Crown Indian Cuisine, Wollongong."
+            breadcrumbLabel="Father's Day Special"
+            bottomFill="cream"
+          />
+
+          <section className="bg-[#fffaf3] pt-8 px-5">
+            <div className="max-w-[1200px] mx-auto space-y-6">
+              <div className="bg-white border border-amber-200 rounded-[12px] p-5 text-center font-poppins">
+                <p className="text-sm sm:text-base text-[#2d2d2d]">
+                  <strong className="text-[#a15000]">Seasonal Event Menu:</strong> Celebrated annually on Father&apos;s Day. Reserve your table in advance or call{" "}
+                  <a href={`tel:${site.phone}`} className="font-semibold text-[#a15000] hover:underline">
+                    {site.phoneDisplay}
+                  </a>{" "}
+                  for group bookings and upcoming seasonal dates.
+                </p>
+              </div>
+              <div className="w-full bg-black rounded-[12px] overflow-hidden shadow-md">
+                <img
+                  src="/media/wp-content/uploads/2025/09/crown-mobile-web.png"
+                  alt="Father's Day Special at Crown Indian Cuisine"
+                  className="w-full max-h-[680px] object-cover mx-auto"
+                />
+              </div>
+            </div>
           </section>
 
           <ContactSplitSection
@@ -318,7 +338,7 @@ export default async function RootSlugPage({
                     key={course.group}
                     className="bg-white rounded-[10px] shadow-[0_0_10px_0_rgba(249,154,8,0.45)] p-6 font-poppins"
                   >
-                    <h3 className="font-playball text-[30px] text-[#d98200] mb-3">
+                    <h3 className="font-playball text-[30px] text-[#a15000] mb-3">
                       {course.group}
                     </h3>
                     <ul className="space-y-2 text-sm text-black">
@@ -418,6 +438,12 @@ export default async function RootSlugPage({
                 </p>
               )}
 
+              {isSuburbPage && (
+                <p className="font-poppins text-[14px] text-[#2d2d2d] bg-[#fffaf3] border border-amber-200 rounded-[8px] px-4 py-3 leading-relaxed">
+                  Visit us at <strong>316 Crown St, Wollongong NSW 2500</strong> — a short drive from {page.wpTitle.replace(/^Indian (?:Food|Restaurant) in /i, "")} with nearby street parking, dine-in tables, and fast online takeaway ordering.
+                </p>
+              )}
+
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   href="/our-menu/"
@@ -512,7 +538,7 @@ export default async function RootSlugPage({
           <div className="mb-6">
             <Link
               href="/blog/"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#d98200] hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#a15000] hover:underline"
             >
               <ArrowLeft className="w-4 h-4" /> Back to Blog
             </Link>
@@ -552,7 +578,7 @@ export default async function RootSlugPage({
                   <Link
                     key={c.id}
                     href={`/category/${c.slug}/`}
-                    className="inline-flex items-center gap-1 bg-amber-50 text-[#d98200] border border-amber-200 px-2.5 py-0.5 rounded-full font-semibold hover:bg-amber-100"
+                    className="inline-flex items-center gap-1 bg-amber-50 text-[#a15000] border border-amber-200 px-2.5 py-0.5 rounded-full font-semibold hover:bg-amber-100"
                   >
                     <Folder className="w-3 h-3" />
                     {c.name}

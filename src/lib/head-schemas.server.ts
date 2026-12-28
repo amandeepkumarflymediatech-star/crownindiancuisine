@@ -18,6 +18,57 @@ function buildRestaurantSchema(siteConfig: SiteConfig): Record<string, unknown> 
     email: siteConfig.email,
     servesCuisine: "Indian",
     priceRange: "$$",
+    hasMenu: `${base}/our-menu/`,
+    acceptsReservations: "True",
+    hasMap: "https://www.google.com/maps/search/?api=1&query=316+Crown+St+Wollongong+NSW+2500",
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -34.42654,
+      longitude: 150.88914,
+    },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "11:30",
+        closes: "15:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Saturday", "Sunday"],
+        opens: "09:00",
+        closes: "15:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "16:30",
+        closes: "21:30",
+      },
+    ],
+    potentialAction: {
+      "@type": "ReserveAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${base}/book-a-table/`,
+        actionPlatform: [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform",
+        ],
+      },
+      result: {
+        "@type": "Reservation",
+        name: "Table Reservation at Crown Indian Cuisine",
+      },
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "316 Crown St",

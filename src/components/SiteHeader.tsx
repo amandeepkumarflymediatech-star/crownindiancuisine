@@ -59,10 +59,10 @@ export function SiteHeader({ siteConfig = defaultSite }: { siteConfig?: SiteConf
           />
         </Link>
 
-        {/* Right Navigation + Order Online (40% desktop) */}
+        {/* Right Navigation + Order Online + Book A Table (40% desktop) */}
         <nav
           aria-label="Primary Right"
-          className="hidden lg:flex items-center justify-start gap-7 flex-1 pl-4"
+          className="hidden lg:flex items-center justify-start gap-5 flex-1 pl-4"
         >
           {rightNav.map((item) => (
             <Link
@@ -73,6 +73,9 @@ export function SiteHeader({ siteConfig = defaultSite }: { siteConfig?: SiteConf
               {item.label}
             </Link>
           ))}
+          <Link href="/book-a-table/" className={linkCls(Boolean(isActive("/book-a-table/")))}>
+            Book A Table
+          </Link>
           <a
             href={site.orderOnlineUrl}
             target="_blank"
@@ -84,12 +87,18 @@ export function SiteHeader({ siteConfig = defaultSite }: { siteConfig?: SiteConf
         </nav>
 
         {/* Mobile Actions */}
-        <div className="flex lg:hidden items-center gap-3">
+        <div className="flex lg:hidden items-center gap-2">
+          <Link
+            href="/book-a-table/"
+            className="font-poppins border border-[#f99a08] text-white hover:bg-[#f99a08] hover:text-black font-semibold text-xs px-3 py-2 rounded-full transition-colors whitespace-nowrap"
+          >
+            Book Table
+          </Link>
           <a
             href={site.orderOnlineUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-poppins bg-[#f99a08] hover:bg-[#e08900] text-black font-semibold text-xs px-3.5 py-2 rounded-full transition-colors"
+            className="font-poppins bg-[#f99a08] hover:bg-[#e08900] text-black font-semibold text-xs px-3.5 py-2 rounded-full transition-colors whitespace-nowrap"
           >
             Order Online
           </a>
@@ -121,6 +130,17 @@ export function SiteHeader({ siteConfig = defaultSite }: { siteConfig?: SiteConf
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/book-a-table/"
+            onClick={() => setMobileOpen(false)}
+            className={`block font-poppins px-3 py-2.5 rounded-lg text-[16px] font-medium ${
+              isActive("/book-a-table/")
+                ? "bg-[#f99a08]/15 text-[#f99a08]"
+                : "text-white hover:bg-white/5 hover:text-[#f99a08]"
+            }`}
+          >
+            Book A Table
+          </Link>
           <a
             href={site.orderOnlineUrl}
             target="_blank"

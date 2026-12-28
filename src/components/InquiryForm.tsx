@@ -9,6 +9,31 @@ export type FormVariant = "contact" | "booking" | "catering" | "event";
 const TURNSTILE_SITE_KEY =
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || "";
 
+const SERVICE_TIME_SLOTS = [
+  { label: "9:00 AM (Sat–Sun Breakfast)", value: "9:00 AM" },
+  { label: "9:30 AM (Sat–Sun Breakfast)", value: "9:30 AM" },
+  { label: "10:00 AM (Sat–Sun Breakfast)", value: "10:00 AM" },
+  { label: "10:30 AM (Sat–Sun Breakfast)", value: "10:30 AM" },
+  { label: "11:00 AM (Sat–Sun Breakfast)", value: "11:00 AM" },
+  { label: "11:30 AM (Lunch)", value: "11:30 AM" },
+  { label: "12:00 PM (Lunch)", value: "12:00 PM" },
+  { label: "12:30 PM (Lunch)", value: "12:30 PM" },
+  { label: "1:00 PM (Lunch)", value: "1:00 PM" },
+  { label: "1:30 PM (Lunch)", value: "1:30 PM" },
+  { label: "2:00 PM (Lunch)", value: "2:00 PM" },
+  { label: "2:30 PM (Lunch)", value: "2:30 PM" },
+  { label: "4:30 PM (Dinner)", value: "4:30 PM" },
+  { label: "5:00 PM (Dinner)", value: "5:00 PM" },
+  { label: "5:30 PM (Dinner)", value: "5:30 PM" },
+  { label: "6:00 PM (Dinner)", value: "6:00 PM" },
+  { label: "6:30 PM (Dinner)", value: "6:30 PM" },
+  { label: "7:00 PM (Dinner)", value: "7:00 PM" },
+  { label: "7:30 PM (Dinner)", value: "7:30 PM" },
+  { label: "8:00 PM (Dinner)", value: "8:00 PM" },
+  { label: "8:30 PM (Dinner)", value: "8:30 PM" },
+  { label: "9:00 PM (Dinner)", value: "9:00 PM" },
+];
+
 export function InquiryForm({
   variant = "contact",
   pageTitle = "Website Inquiry",
@@ -42,6 +67,14 @@ export function InquiryForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const needsReservation = variant === "booking" || variant === "event" || variant === "catering";
+    if (needsReservation) {
+      if (!form.date.trim() || !form.time.trim() || !form.guests.trim() || Number(form.guests) < 1) {
+        setStatus("error");
+        setFeedback("Please select your preferred date, time slot, and number of guests.");
+        return;
+      }
+    }
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
       setStatus("error");
       setFeedback("Please complete the CAPTCHA verification before submitting.");
@@ -142,36 +175,57 @@ export function InquiryForm({
         />
 
         {showReservationFields && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <input
-              type="date"
-              value={form.date}
-              onChange={(e) => setForm({ ...form, date: e.target.value })}
-              className={inputCls}
-              aria-label="Preferred date"
-            />
-            <input
-              type="text"
-              placeholder="Preferred time (e.g. 7:00 PM)"
-              value={form.time}
-              onChange={(e) => setForm({ ...form, time: e.target.value })}
-              className={inputCls}
-            />
-            <input
-              type="number"
-              min={1}
-              placeholder="No. of guests"
-              value={form.guests}
-              onChange={(e) => setForm({ ...form, guests: e.target.value })}
-              className={inputCls}
-            />
+          <div className="space-y-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <input
+                type="date"
+                required
+                min={new Date().toISOString().slice(0, 10)}
+                value={form.date}
+                onChange={(e) => setForm({ ...form, date: e.target.value })}
+                className={inputCls}
+                aria-label="Preferred date"
+              />
+              <select
+                required
+                value={form.time}
+                onChange={(e) => setForm({ ...form, time: e.target.value })}
+                className={inputCls}
+                aria-label="Preferred time slot"
+              >
+                <option value="">Select time slot *</option>
+                {SERVICE_TIME_SLOTS.map((slot) => (
+                  <option key={slot.value} value={slot.value}>
+                    {slot.label}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="number"
+                required
+                min={1}
+                max={200}
+                placeholder="No. of guests *"
+                value={form.guests}
+                onChange={(e) => setForm({ ...form, guests: e.target.value })}
+                className={inputCls}
+                aria-label="Number of guests"
+              />
+            </div>
+            <p className={`text-xs ${isDark ? "text-gray-300" : isOrange ? "text-black/80" : "text-gray-600"}`}>
+              Mon–Fri: Lunch 11:30 am – 3:00 pm, Dinner 4:30 pm – 9:30 pm. Sat–Sun: Breakfast &amp; Lunch 9:00 am – 3:00 pm, Dinner 4:30 pm – 9:30 pm. We confirm requests within 2 hours during opening hours.
+            </p>
           </div>
         )}
 
         <textarea
           rows={4}
-          required
-          placeholder="Type your message here... *"
+          required={!showReservationFields}
+          placeholder={
+            showReservationFields
+              ? "Dietary notes, seating preferences, or special requests (optional)"
+              : "Type your message here... *"
+          }
           value={form.message}
           onChange={(e) => setForm({ ...form, message: e.target.value })}
           className={inputCls}

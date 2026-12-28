@@ -48,12 +48,17 @@ export function MenuExplorer({
   }, [categories, activeCat, search, dietFilter]);
 
   return (
-    <div className="space-y-14 font-poppins">
-      {/* Deal Sections (Everday Value Meal & DEALS) matching live 53d9dda & 8ff81d3 */}
+    <div className="space-y-12 font-poppins">
+      {/* Dietary & Allergen Notice */}
+      <div className="rounded-[10px] bg-[#fff8ee] border border-amber-300 px-5 py-4 text-center text-[14px] text-[#2d2d2d]">
+        <strong className="text-[#a15000]">Dietary &amp; Allergen Note:</strong> Vegetarian and Gluten-Free options are available across our menu. Many dishes contain dairy, nuts, or gluten — please advise our staff of any allergies when ordering.
+      </div>
+
+      {/* Deal Sections (Everyday Value Meal & DEALS) matching live 53d9dda & 8ff81d3 */}
       {dealGroups.map(([groupName, items]) => (
         <section key={groupName} className="space-y-6">
           <div className="text-center">
-            <h2 className="text-[28px] sm:text-[34px] font-medium text-[#f99a08]">
+            <h2 className="text-[28px] sm:text-[34px] font-medium text-[#a15000]">
               {groupName}
             </h2>
           </div>
@@ -64,7 +69,7 @@ export function MenuExplorer({
                 key={`${groupName}-${idx}`}
                 className="bg-white shadow-[0_0_10px_0_rgba(0,0,0,0.26)] py-5 px-4 text-center space-y-2"
               >
-                <h3 className="text-[24px] sm:text-[26px] font-medium text-[#f99a08]">
+                <h3 className="text-[24px] sm:text-[26px] font-medium text-[#a15000]">
                   {deal.label}
                 </h3>
                 <p className="text-[16px] font-bold text-black">
@@ -83,18 +88,20 @@ export function MenuExplorer({
         </section>
       ))}
 
-      {/* Compact Sticky Filter & Category Bar */}
-      
-      {/* <section className="sticky top-[92px] z-30 bg-white/95 backdrop-blur-md border border-gray-200 rounded-[10px] p-4 shadow-[0_0_10px_0_rgba(0,0,0,0.08)] space-y-3">
+      {/* Quick Search, Dietary Filter & Category Jump Bar */}
+      <section
+        aria-label="Menu navigation and dietary filters"
+        className="sticky top-[88px] z-30 bg-white/95 backdrop-blur-md border border-gray-200 rounded-[10px] p-4 shadow-[0_0_10px_0_rgba(0,0,0,0.08)] space-y-3"
+      >
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               placeholder="Search dishes, curries, naan, drinks..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-full bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:border-[#f99a08] focus:bg-white"
+              className="w-full pl-10 pr-4 py-2 rounded-full bg-gray-50 border border-gray-300 text-sm text-black focus:outline-none focus:border-[#a15000] focus:bg-white"
             />
           </div>
 
@@ -107,7 +114,7 @@ export function MenuExplorer({
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                   dietFilter === diet
                     ? "bg-black text-[#f99a08] border-black"
-                    : "bg-white text-black border-gray-200 hover:border-[#f99a08]"
+                    : "bg-white text-black border-gray-300 hover:border-[#a15000]"
                 }`}
               >
                 {diet === "all" ? "All Dietary" : diet}
@@ -124,14 +131,13 @@ export function MenuExplorer({
           </div>
         </div>
 
-       
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <button
             type="button"
             onClick={() => setActiveCat("all")}
             className={`px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
               activeCat === "all"
-                ? "bg-[#f99a08] text-black"
+                ? "bg-black text-[#f99a08]"
                 : "bg-gray-100 text-black hover:bg-amber-100"
             }`}
           >
@@ -144,7 +150,7 @@ export function MenuExplorer({
               onClick={() => setActiveCat(c.id)}
               className={`px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                 activeCat === c.id
-                  ? "bg-[#f99a08] text-black"
+                  ? "bg-black text-[#f99a08]"
                   : "bg-gray-100 text-black hover:bg-amber-100"
               }`}
             >
@@ -152,12 +158,12 @@ export function MenuExplorer({
             </button>
           ))}
         </div>
-      </section> */}
+      </section>
 
       {/* Menu Categories matching live Elementor horizontal image-box rows */}
       {filteredCategories.length === 0 ? (
         <div className="text-center py-16 bg-white rounded-[10px] border border-gray-200">
-          <UtensilsCrossed className="w-10 h-10 text-[#f99a08] mx-auto mb-3" />
+          <UtensilsCrossed className="w-10 h-10 text-[#a15000] mx-auto mb-3" />
           <p className="text-black font-medium">No dishes matched your filter.</p>
           <button
             type="button"
@@ -166,7 +172,7 @@ export function MenuExplorer({
               setActiveCat("all");
               setDietFilter("all");
             }}
-            className="mt-3 text-sm font-semibold text-[#d98200] hover:underline cursor-pointer"
+            className="mt-3 text-sm font-semibold text-[#a15000] hover:underline cursor-pointer"
           >
             Reset filters
           </button>
@@ -175,9 +181,9 @@ export function MenuExplorer({
         <div className="space-y-14">
           {filteredCategories.map((cat) => (
             <section key={cat.id} id={cat.id}>
-              {/* Centered Poppins 34px #F99A08 Heading + Double Divider */}
+              {/* Centered Poppins 34px #A15000 WCAG AA Heading + Double Divider */}
               <div className="text-center mb-8">
-                <h2 className="text-[28px] sm:text-[34px] font-medium text-[#f99a08] leading-tight">
+                <h2 className="text-[28px] sm:text-[34px] font-medium text-[#a15000] leading-tight">
                   {cat.name}
                 </h2>
                 <ElementorDivider align="center" variant="dark" />
@@ -229,7 +235,7 @@ export function MenuExplorer({
                               className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
                                 tag === "Vegetarian"
                                   ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                  : "bg-amber-50 text-[#d98200] border border-amber-200"
+                                  : "bg-amber-50 text-[#a15000] border border-amber-200"
                               }`}
                             >
                               {tag}

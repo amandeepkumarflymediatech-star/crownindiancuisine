@@ -31,7 +31,7 @@ const signatureDishes = [
     name: "VEG THALI",
     price: "$20.90",
     description:
-      "3 Veg curry + Salad + Plain naan / Garlic naan + Rice (Availability 11 am to 3 pm)",
+      "3 Veg curry + Salad + Plain naan / Garlic naan + Rice (Availability 11:30 am to 3 pm)",
     image: "/media/wp-content/uploads/2024/04/vegthali.jpg",
     alt: "Delicious Indian thali platter with assorted curries, rice, naan, and fresh vegetables.",
   },
@@ -39,9 +39,9 @@ const signatureDishes = [
     name: "Non Veg Thali",
     price: "$21.90",
     description:
-      "Assorted carnivorous platter with meat, vegetables, and accompaniments.",
+      "2 Non-Veg curry + 1 Veg curry + Salad + Plain naan / Garlic naan + Rice (Availability 11:30 am to 3 pm)",
     image: "/media/wp-content/uploads/2024/02/nbonbf.jpg",
-    alt: "Flavorful Indian Thali with rice, curry, naan, and spiced vegetables at Crown Indian Cuisine.",
+    alt: "Flavorful Non-Veg Indian Thali with curries, rice, naan, and salad at Crown Indian Cuisine.",
   },
   {
     name: "Gadbad Bhajiya (V, GF)",
@@ -79,17 +79,17 @@ const whyChooseUs = [
 const testimonials = [
   {
     name: "Tom Martin",
-    text: "The takeaway service of Crown Indian Restaurant is better than any other restaurant. The food here is incredible, and they offer unmatched authentic taste. Friendly and hospitable staff to make your day with good food and warm hospitality.",
+    text: "The takeaway service of Crown Indian Cuisine is better than any other restaurant. The food here is incredible, and they offer unmatched authentic taste. Friendly and hospitable staff to make your day with good food and warm hospitality.",
     avatar: "/media/wp-content/uploads/2023/11/user_21026473.png",
   },
   {
     name: "Harpreet Singh",
-    text: "Crown Indian Restaurants stands at its peak; when it comes to offering delicious Indian food, I can't get enough of their food. It is truly a hospitable place; I visit here every week with my friends.",
+    text: "Crown Indian Cuisine stands at its peak; when it comes to offering delicious Indian food, I can't get enough of their food. It is truly a hospitable place; I visit here every week with my friends.",
     avatar: "/media/wp-content/uploads/2023/11/user_21026473.png",
   },
   {
     name: "Sejal Kaur",
-    text: "Food at Crown Indian restaurant has won my heart. There is just one word you can say after every bite: 'Wow'. Highly recommended place if anyone has a craving for Indian foods.",
+    text: "Food at Crown Indian Cuisine has won my heart. There is just one word you can say after every bite: 'Wow'. Highly recommended place if anyone has a craving for Indian food.",
     avatar: "/media/wp-content/uploads/2023/11/user_21026473.png",
   },
 ];
@@ -131,7 +131,7 @@ export default async function HomePage() {
                 <p className="font-poppins text-[15px] font-normal text-black leading-relaxed flex-1">
                   {dish.description}
                 </p>
-                <p className="font-poppins text-[16px] font-bold text-[#d98200] mt-2.5">
+                <p className="font-poppins text-[16px] font-bold text-[#a15000] mt-2.5">
                   {dish.price}
                 </p>
               </article>
@@ -197,28 +197,35 @@ export default async function HomePage() {
 
             <div className="font-poppins text-[16px] font-medium text-black leading-relaxed text-justify space-y-4">
               <p>
-                Crown Indian Restaurant is a dedicated restaurant in the heart of the city
+                Crown Indian Cuisine is a dedicated restaurant in the heart of Wollongong
                 to offer the experience of the best Indian food in Wollongong. We are
                 popular for offering consistent taste and authenticity in our Indian
                 foods. Taste the crunchiness of Aloo Samosa, the marvellous flavour of
-                Chicken Seekh Kebab, Malai Kofta, etc. We have a diverse menu to cater to
-                all kinds of food preferences.
+                Chicken Seekh Kebab, Malai Kofta, and weekend breakfast specials from 9:00
+                am on Saturday &amp; Sunday. We have a diverse menu to cater to all kinds
+                of food preferences.
               </p>
               <p>
                 As a leading restaurant in town, we prioritise understanding and
                 fulfilling the diverse demands of our valuable customers. Our team
                 dedicatedly works to provide you with authentic taste on your table.
-                Crown Indian Restaurant offers experience, essence, and cultural
+                Crown Indian Cuisine offers experience, essence, and cultural
                 understanding with its authentic Indian cuisine.
               </p>
             </div>
 
-            <div className="pt-2">
+            <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 href="/about-us/"
                 className="inline-block font-poppins text-[16px] font-medium bg-black hover:bg-[#f99a08] text-white hover:text-black rounded-[50px] px-7 py-3 transition-colors"
               >
                 Read More
+              </Link>
+              <Link
+                href="/weekend-special/"
+                className="inline-block font-poppins text-[16px] font-medium bg-[#f99a08] hover:bg-black text-black hover:text-white rounded-[50px] px-7 py-3 transition-colors"
+              >
+                Weekend Breakfast
               </Link>
             </div>
           </div>
@@ -236,7 +243,7 @@ export default async function HomePage() {
         />
         <div className="relative z-10 max-w-[1200px] mx-auto">
           <div className="text-center mb-8">
-            <h2 className="font-playball text-[34px] md:text-[50px] font-medium text-[#f99a08] leading-tight">
+            <h2 className="font-playball text-[34px] md:text-[50px] font-medium text-[#a15000] leading-tight">
               Why Choose Us
             </h2>
             <ElementorDivider align="center" variant="dark" />

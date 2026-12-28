@@ -1,8 +1,8 @@
 {
   "deals": [
     {
-      "group": "Everday Value Meal",
-      "label": "Ist Deal",
+      "group": "Everyday Value Meal",
+      "label": "1st Deal",
       "title": "Veg meal box",
       "price": "$15.99",
       "lines": [
@@ -13,7 +13,7 @@
       ]
     },
     {
-      "group": "Everday Value Meal",
+      "group": "Everyday Value Meal",
       "label": "2nd Deal",
       "title": "Non veg meal box",
       "price": "$16.99",
@@ -55,7 +55,7 @@
   "categories": [
     {
       "id": "crown-speical",
-      "name": "Crown Speical",
+      "name": "Crown Special",
       "items": [
         {
           "name": "Veg noodles",
@@ -75,7 +75,7 @@
         },
         {
           "name": "Chicken noodles",
-          "price": "$13..00",
+          "price": "$13.00",
           "description": "",
           "image": "/media/wp-content/uploads/2025/10/17225439.jpg",
           "alt": "Stir-fried Indian-style noodles with chicken and fresh herbs. Perfect for authentic Indian cuisine lovers.",
@@ -93,12 +93,12 @@
     },
     {
       "id": "lunch-speical",
-      "name": "Lunch Speical",
+      "name": "Lunch Special",
       "items": [
         {
           "name": "VEG THALI",
           "price": "$20.90",
-          "description": "3 Veg curry + Salad + Plain naan / Garlic naan + Rice( Availability 11 am to 3 pm)",
+          "description": "3 Veg curry + Salad + Plain naan / Garlic naan + Rice( Availability 11:30 am to 3 pm)",
           "image": "/media/wp-content/uploads/2024/04/vegthali.jpg",
           "alt": "Delicious Indian thali platter with assorted curries, rice, naan, and fresh vegetables. Perfect for traditional Indian cuisine fans.",
           "tags": []
@@ -106,7 +106,7 @@
         {
           "name": "Non Veg Thali",
           "price": "$21.90",
-          "description": "Assorted carnivorous platter with meat, vegetables, and accompaniments.",
+          "description": "2 Non-Veg curry + 1 Veg curry + Salad + Plain naan / Garlic naan + Rice (Availability 11:30 am to 3 pm)",
           "image": "/media/wp-content/uploads/2023/11/loho02.png",
           "alt": "Delicious Indian curry served with naan at Crown Indian Cuisine in Australia.",
           "tags": []
@@ -686,7 +686,7 @@
         },
         {
           "name": "Mango Chutney",
-          "price": "$05.90",
+          "price": "$5.90",
           "description": "",
           "image": "/media/wp-content/uploads/2024/02/Green-Chutney.jpg",
           "alt": "Fresh mint chutney with lemon and green chili, perfect for Indian cuisine.",
@@ -817,7 +817,7 @@
           "tags": []
         },
         {
-          "name": "Caned Juice (Orange, Mango, Apple)",
+          "name": "Canned Juice (Orange, Mango, Apple)",
           "price": "$6.00",
           "description": "",
           "image": "/media/wp-content/uploads/2024/02/loho02.png",
@@ -1013,7 +1013,7 @@
         {
           "name": "Jim Berry Watervale Riesling",
           "price": "(Per Glass, Bottle) $10, $45",
-          "description": "Clare Vally, SA",
+          "description": "Clare Valley, SA",
           "image": "/media/wp-content/uploads/2024/02/loho02.png",
           "alt": "Delicious Indian curry with rice and naan served on a plate.",
           "tags": []
@@ -1058,7 +1058,7 @@
     },
     {
       "id": "sprits",
-      "name": "Sprits",
+      "name": "Spirits",
       "items": [
         {
           "name": "Johnnie Walker Blue Label (30ml)",
@@ -1109,7 +1109,7 @@
           "tags": []
         },
         {
-          "name": "Balantine (30ml)",
+          "name": "Ballantine's (30ml)",
           "price": "$10",
           "description": "",
           "image": "/media/wp-content/uploads/2024/02/loho02.png",
@@ -1227,7 +1227,7 @@
           "tags": []
         },
         {
-          "name": "Cartlon dry (Bottle)",
+          "name": "Carlton Dry (Bottle)",
           "price": "$8.90",
           "description": "",
           "image": "/media/wp-content/uploads/2024/02/loho02.png",

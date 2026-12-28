@@ -129,7 +129,7 @@ export function FaqAccordion({
     <section className="py-14 bg-[#fffaf2]">
       <div className="max-w-4xl mx-auto px-4">
         <div className="text-center mb-10">
-          <span className="text-xs font-bold uppercase tracking-widest text-[#d98200]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#a15000]">
             Got Questions?
           </span>
           <h2 className="text-3xl font-bold text-[#141b38] mt-1">{title}</h2>

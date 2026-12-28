@@ -17,10 +17,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const CATERING_BULLETS = [
-  "Experienced chefs are cooking your meal to perfection",
+  "Experienced chefs cooking every meal to perfection",
   "Bursting with aromatics and familiar Indian spices",
-  "Diet-friendly options – vegan, vegetarian, non-vegetarian",
-  "Affordable catering options across Australia",
+  "Diet-friendly options – vegan, vegetarian, and gluten-free choices",
+  "Affordable catering packages starting from $22 per person across Wollongong & the Illawarra",
   "Fresh preparation for each dish",
 ];
 

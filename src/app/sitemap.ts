@@ -40,11 +40,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.5,
   }));
 
-  const tagEntries: MetadataRoute.Sitemap = taxonomies.tags.map((tag) => ({
-    url: `${base}${tag.route}`,
-    changeFrequency: "monthly",
-    priority: 0.4,
-  }));
-
-  return [...pageEntries, ...postEntries, ...categoryEntries, ...tagEntries];
+  return [...pageEntries, ...postEntries, ...categoryEntries];
 }

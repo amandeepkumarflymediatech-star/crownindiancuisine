@@ -148,7 +148,7 @@ export async function sendInquiryEmail(input: InquiryEmailInput): Promise<void> 
           <div style="padding:24px;border:1px solid #e5e7eb;border-top:none;line-height:1.6;font-size:14px;">
             <p>Hi ${escapeHtml(input.name)},</p>
             <p>Thank you for your <strong>${escapeHtml(label.toLowerCase())}</strong>. Our team has received your details and will get back to you shortly.</p>
-            <p>For immediate assistance or same-day table bookings, please call us on <a href="tel:${site.phone}" style="color:#d98200;font-weight:700;">${escapeHtml(site.phoneDisplay)}</a>.</p>
+            <p>For immediate assistance or same-day table bookings, please call us on <a href="tel:${site.phone}" style="color:#a15000;font-weight:700;">${escapeHtml(site.phoneDisplay)}</a>.</p>
             <p style="margin-top:20px;">Warm regards,<br/><strong>${escapeHtml(site.name)}</strong><br/>${escapeHtml(site.address)}</p>
           </div>
         </div>

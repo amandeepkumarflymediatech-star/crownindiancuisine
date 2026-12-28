@@ -26,12 +26,33 @@ const VALID_VARIANTS = new Set(["contact", "booking", "catering", "event"]);
 export async function POST(request: Request) {
   try {
     const body = (await request.json()) as ContactPayload;
+    const rawVariant = (body.variant || "contact").trim();
+    const variant = VALID_VARIANTS.has(rawVariant) ? rawVariant : "contact";
+    const isReservation = variant === "booking" || variant === "catering" || variant === "event";
     const name = (body.name || "").trim();
     const email = (body.email || "").trim();
     const phone = (body.phone || "").trim();
+    const date = (body.date || "").trim();
+    const time = (body.time || "").trim();
+    const guestsRaw = String(body.guests ?? "").trim();
+    const guestsNum = Number(guestsRaw);
     const message = (body.message || "").trim();
 
-    if (!name || !email || !phone || !message) {
+    if (!name || !email || !phone) {
+      return NextResponse.json(
+        { error: "Please fill in your name, email, and phone number." },
+        { status: 400 }
+      );
+    }
+
+    if (isReservation) {
+      if (!date || !time || !guestsRaw || !Number.isFinite(guestsNum) || guestsNum < 1) {
+        return NextResponse.json(
+          { error: "Please select a preferred date, time slot, and valid number of guests." },
+          { status: 400 }
+        );
+      }
+    } else if (!message) {
       return NextResponse.json(
         { error: "Please fill in your name, email, phone number, and message." },
         { status: 400 }
@@ -62,21 +83,18 @@ export async function POST(request: Request) {
       );
     }
 
-    const rawVariant = (body.variant || "contact").trim();
-    const variant = (
-      VALID_VARIANTS.has(rawVariant) ? rawVariant : "contact"
-    ) as InquiryEmailInput["variant"];
+    const typedVariant = variant as InquiryEmailInput["variant"];
 
     const payload: InquiryEmailInput = {
-      variant,
+      variant: typedVariant,
       pageTitle: (body.pageTitle || "Website").trim(),
       name,
       email,
       phone,
-      date: body.date?.trim() || null,
-      time: body.time?.trim() || null,
-      guests: body.guests?.trim() || null,
-      message,
+      date: date || null,
+      time: time || null,
+      guests: guestsRaw || null,
+      message: message || "(No additional notes provided)",
     };
 
     // 1. Persist to MySQL if configured

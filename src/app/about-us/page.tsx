@@ -48,7 +48,7 @@ export default async function AboutUsPage() {
 
             <div className="font-poppins text-[16px] font-medium text-black leading-relaxed text-justify space-y-4">
               <p>
-                Crown Indian Restaurant is a dedicated restaurant in the heart of
+                Crown Indian Cuisine is a dedicated restaurant in the heart of
                 Wollongong offering consistent taste and authenticity across classic
                 north &amp; street-style Indian cuisine — from crisp Punjabi Samosa and
                 Seekh Kebab to rich slow-simmered curries, Malai Kofta, thalis, and

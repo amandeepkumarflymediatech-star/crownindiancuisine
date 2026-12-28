@@ -28,6 +28,7 @@ export async function generateMetadata({
       title: tag.seoTitle,
       description: tag.seoDescription || `Browse articles tagged ${tag.name} at Crown Indian Cuisine.`,
       canonical: tag.canonical,
+      robots: ["noindex", "follow"],
     },
     tag.route
   );

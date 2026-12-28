@@ -124,15 +124,15 @@ export function BlogListClient({
               <h2 className="text-[20px] sm:text-[22px] font-semibold text-black leading-snug mb-1.5">
                 <Link
                   href={post.route}
-                  className="hover:text-[#f99a08] transition-colors"
+                  className="hover:text-[#a15000] transition-colors"
                 >
                   {post.title}
                 </Link>
               </h2>
 
-              <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500 mb-2.5">
+              <div className="flex flex-wrap items-center gap-3 text-xs text-gray-600 mb-2.5">
                 <span className="inline-flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-[#f99a08]" />
+                  <Calendar className="w-3.5 h-3.5 text-[#a15000]" />
                   {new Date(post.date).toLocaleDateString("en-US", {
                     month: "long",
                     day: "numeric",
@@ -141,12 +141,12 @@ export function BlogListClient({
                 </span>
                 <span>///</span>
                 <span className="inline-flex items-center gap-1">
-                  <Eye className="w-3.5 h-3.5 text-[#f99a08]" />
+                  <Eye className="w-3.5 h-3.5 text-[#a15000]" />
                   {(post.viewCount || 0).toLocaleString()}
                 </span>
                 <span>///</span>
                 <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-[#f99a08]" />
+                  <Clock className="w-3.5 h-3.5 text-[#a15000]" />
                   {post.readingMinutes} min read
                 </span>
               </div>
@@ -159,7 +159,7 @@ export function BlogListClient({
 
               <Link
                 href={post.route}
-                className="inline-block text-[17px] font-medium text-[#f99a08] hover:underline"
+                className="inline-block text-[17px] font-medium text-[#a15000] hover:underline"
               >
                 Read More »
               </Link>
@@ -175,14 +175,14 @@ export function BlogListClient({
             type="button"
             disabled={currentPage === 1}
             onClick={() => goPage(Math.max(1, currentPage - 1))}
-            className="text-black hover:text-[#f99a08] disabled:opacity-40 cursor-pointer"
+            className="text-black hover:text-[#a15000] disabled:opacity-40 cursor-pointer"
           >
             « Previous
           </button>
 
           <span className="text-sm text-gray-600 px-2">
             Page{" "}
-            <strong className="text-[#f99a08] font-semibold">{currentPage}</strong> of{" "}
+            <strong className="text-[#a15000] font-semibold">{currentPage}</strong> of{" "}
             {totalPages}
           </span>
 
@@ -190,7 +190,7 @@ export function BlogListClient({
             type="button"
             disabled={currentPage === totalPages}
             onClick={() => goPage(Math.min(totalPages, currentPage + 1))}
-            className="text-black hover:text-[#f99a08] disabled:opacity-40 cursor-pointer"
+            className="text-black hover:text-[#a15000] disabled:opacity-40 cursor-pointer"
           >
             Next »
           </button>
