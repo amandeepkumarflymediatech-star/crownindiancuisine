@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { getPageBySlug } from "@/lib/data";
 import { fetchPageFromDb } from "@/lib/content.server";
@@ -119,15 +120,18 @@ export default async function HomePage() {
                 className="bg-white shadow-[0_0_10px_0_rgba(0,0,0,0.14)] p-5 flex flex-col items-center text-center"
               >
                 <div className="w-[88%] aspect-square mb-4 overflow-hidden rounded-[100px] border-2 border-[#f99a08]">
-                  <img
+                  <Image
                     src={dish.image}
                     alt={dish.alt}
+                    width={400}
+                    height={312}
+                    sizes="(max-width: 640px) 78vw, (max-width: 1024px) 42vw, 240px"
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
                 </div>
-                <h3 className="font-poppins text-[22px] sm:text-[24px] font-medium text-black mb-1.5 leading-snug">
+                <h2 className="font-poppins text-[22px] sm:text-[24px] font-medium text-black mb-1.5 leading-snug">
                   {dish.name}
-                </h3>
+                </h2>
                 <p className="font-poppins text-[15px] font-normal text-black leading-relaxed flex-1">
                   {dish.description}
                 </p>
@@ -157,7 +161,7 @@ export default async function HomePage() {
         }}
       >
         <div className="absolute inset-0 bg-black/30" />
-        <div className="relative z-10 max-w-[1200px] mx-auto bg-black/55 rounded-[10px] shadow-[0_0_10px_0_rgba(249,154,8,0.93)] py-8 px-5 sm:px-14 text-center">
+        <div className="relative z-10 max-w-[1200px] mx-auto bg-black/75 rounded-[10px] shadow-[0_0_10px_0_rgba(249,154,8,0.93)] py-8 px-5 sm:px-14 text-center">
           <h2 className="font-playball text-[34px] md:text-[50px] font-medium text-[#f99a08] leading-[1.15]">
             Welcome to the Best Indian Restaurant in Wollongong
           </h2>
@@ -180,9 +184,12 @@ export default async function HomePage() {
       <section className="py-[60px] px-5 bg-[#fffaf3]">
         <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5">
-            <img
+            <Image
               src="/media/wp-content/uploads/2023/11/abtus.png"
               alt="Authentic Indian cuisine at Crown Indian Cuisine Wollongong"
+              width={614}
+              height={480}
+              sizes="(max-width: 1024px) 92vw, 480px"
               className="w-full h-auto object-cover"
             />
           </div>
@@ -256,9 +263,12 @@ export default async function HomePage() {
                 className="bg-white rounded-[10px] shadow-[0_0_10px_0_rgba(249,154,8,0.58)] p-6 text-center flex flex-col items-center"
               >
                 <div className="w-28 h-28 mb-4 rounded-[100px] border-2 border-[#f99a08] p-4 flex items-center justify-center bg-white">
-                  <img
+                  <Image
                     src={item.icon}
                     alt={item.title}
+                    width={96}
+                    height={96}
+                    sizes="96px"
                     className="w-full h-full object-contain"
                   />
                 </div>

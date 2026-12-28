@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -50,9 +51,12 @@ export function OffersCollage() {
       onClick={() => setSelectedIdx(idx)}
       className="block w-full overflow-hidden cursor-pointer focus:outline-none group"
     >
-      <img
+      <Image
         src={OFFER_IMAGES[idx].src}
         alt={OFFER_IMAGES[idx].alt}
+        width={idx === 0 ? 1280 : 1000}
+        height={idx === 0 ? 1600 : 1000}
+        sizes="(max-width: 768px) 94vw, 560px"
         className="w-full h-auto block object-contain group-hover:scale-[1.01] transition-transform duration-300"
       />
     </button>

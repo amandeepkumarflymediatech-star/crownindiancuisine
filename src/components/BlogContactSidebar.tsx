@@ -14,7 +14,7 @@ export function BlogContactSidebar({
     <aside className="space-y-6 lg:sticky lg:top-28">
       {/* Live Elementor #F99A08 Orange Contact Box */}
       <div className="bg-[#f99a08] rounded-[10px] shadow-[0_0_10px_0_rgba(0,0,0,0.25)] p-5 sm:p-6">
-        <h2 className="font-arizonia text-[36px] sm:text-[42px] font-medium text-white leading-none mb-4">
+        <h2 className="font-arizonia text-[36px] sm:text-[42px] font-medium text-black leading-none mb-4">
           Contact Us
         </h2>
         <InquiryForm

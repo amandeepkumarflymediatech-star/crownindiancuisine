@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   Phone,
@@ -23,7 +24,7 @@ export function SiteFooter({ siteConfig = defaultSite }: { siteConfig?: SiteConf
           backgroundImage: "url('/media/wp-content/uploads/2023/11/foterbg.jpg')",
         }}
       >
-        <div className="absolute inset-0 bg-black/65" />
+        <div className="absolute inset-0 bg-black/80" />
 
         {/* Top Shape Divider matching live Elementor footer */}
         <div
@@ -44,9 +45,12 @@ export function SiteFooter({ siteConfig = defaultSite }: { siteConfig?: SiteConf
           {/* Top Centered Brand & Gold Socials */}
           <div className="flex flex-col items-center text-center gap-5 pb-8 border-b border-white/10">
             <Link href="/" className="inline-block">
-              <img
+              <Image
                 src={site.logo}
                 alt="Crown Indian Cuisine"
+                width={184}
+                height={118}
+                sizes="184px"
                 className="w-[184px] h-auto object-contain"
               />
             </Link>
@@ -85,9 +89,9 @@ export function SiteFooter({ siteConfig = defaultSite }: { siteConfig?: SiteConf
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 font-poppins">
             {/* About Us */}
             <div>
-              <h3 className="font-arizonia text-[34px] md:text-[38px] font-normal text-white leading-tight mb-3">
+              <h2 className="font-arizonia text-[34px] md:text-[38px] font-normal text-white leading-tight mb-3">
                 About Us
-              </h3>
+              </h2>
               <p className="text-sm text-white/95 leading-relaxed">
                 At Crown Indian Cuisine, you are welcome to indulge in the authentic
                 delights of Indian cuisine in the heart of Wollongong.
@@ -96,9 +100,9 @@ export function SiteFooter({ siteConfig = defaultSite }: { siteConfig?: SiteConf
 
             {/* Quick Links */}
             <div>
-              <h3 className="font-arizonia text-[34px] md:text-[38px] font-normal text-white leading-tight mb-3">
+              <h2 className="font-arizonia text-[34px] md:text-[38px] font-normal text-white leading-tight mb-3">
                 Quick Links
-              </h3>
+              </h2>
               <ul className="space-y-2.5 text-sm">
                 {[
                   { label: "Home", href: "/" },
@@ -124,9 +128,9 @@ export function SiteFooter({ siteConfig = defaultSite }: { siteConfig?: SiteConf
 
             {/* Contact Us */}
             <div>
-              <h3 className="font-arizonia text-[34px] md:text-[38px] font-normal text-white leading-tight mb-3">
+              <h2 className="font-arizonia text-[34px] md:text-[38px] font-normal text-white leading-tight mb-3">
                 Contact Us
-              </h3>
+              </h2>
               <ul className="space-y-3.5 text-sm">
                 <li>
                   <a
@@ -155,9 +159,9 @@ export function SiteFooter({ siteConfig = defaultSite }: { siteConfig?: SiteConf
 
             {/* Timings */}
             <div>
-              <h3 className="font-arizonia text-[34px] md:text-[38px] font-normal text-white leading-tight mb-3">
+              <h2 className="font-arizonia text-[34px] md:text-[38px] font-normal text-white leading-tight mb-3">
                 Timings
-              </h3>
+              </h2>
               <div className="space-y-3 text-sm">
                 {site.hours.map((h) => (
                   <div key={h.days}>

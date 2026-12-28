@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -57,9 +58,12 @@ export function TestimonialCarousel({
 
         {/* Centered Large Avatar matching live 141px circular photo */}
         <div className="mt-8 flex flex-col items-center gap-2">
-          <img
+          <Image
             src={current.avatar}
             alt={current.name}
+            width={141}
+            height={141}
+            sizes="141px"
             className="w-28 h-28 sm:w-[141px] sm:h-[141px] rounded-full object-cover bg-white shadow-sm"
           />
           <p className="font-poppins text-base sm:text-[18px] font-semibold text-black">
@@ -69,17 +73,21 @@ export function TestimonialCarousel({
       </div>
 
       {/* Pagination Dots */}
-      <div className="flex items-center justify-center gap-2.5 mt-5">
+      <div className="flex items-center justify-center gap-1 mt-4">
         {items.map((item, idx) => (
           <button
             key={item.name}
             type="button"
             onClick={() => setActive(idx)}
             aria-label={`View review by ${item.name}`}
-            className={`h-2.5 rounded-full transition-all cursor-pointer ${
-              idx === active ? "w-6 bg-[#f99a08]" : "w-2.5 bg-gray-300 hover:bg-gray-400"
-            }`}
-          />
+            className="p-2 flex items-center justify-center cursor-pointer"
+          >
+            <span
+              className={`block h-2.5 rounded-full transition-all ${
+                idx === active ? "w-6 bg-[#a15000]" : "w-2.5 bg-gray-400 hover:bg-gray-500"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </div>

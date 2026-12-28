@@ -27,7 +27,7 @@ export function PageHeaderBanner({
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url('${bgImage}')` }}
       />
-      <div className="absolute inset-0 bg-black/45" />
+      <div className="absolute inset-0 bg-black/65" />
 
       <div className="relative z-10 max-w-[1200px] mx-auto px-5 py-16 text-center">
         <div className="inline-flex items-center gap-1.5 font-poppins text-xs text-gray-200 mb-3">

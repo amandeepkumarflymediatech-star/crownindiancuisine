@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -52,9 +53,13 @@ export function SiteHeader({ siteConfig = defaultSite }: { siteConfig?: SiteConf
           className="shrink-0 flex items-center justify-center"
           aria-label="Crown Indian Cuisine Home"
         >
-          <img
+          <Image
             src={site.logo}
             alt="Crown Indian Cuisine"
+            width={130}
+            height={83}
+            priority
+            sizes="130px"
             className="w-[104px] sm:w-[130px] h-auto object-contain py-1.5"
           />
         </Link>

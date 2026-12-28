@@ -53,8 +53,6 @@ export function ChristmasEffects() {
         ctx.beginPath();
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
-        ctx.shadowBlur = 5;
-        ctx.shadowColor = "#ffffff";
         ctx.fill();
         f.y += f.speed;
         f.x += f.drift;
@@ -65,19 +63,22 @@ export function ChristmasEffects() {
         if (f.x > width + 5) f.x = -5;
         if (f.x < -5) f.x = width + 5;
       }
-      ctx.shadowBlur = 0;
     };
 
-    const animate = () => {
+    let lastTick = 0;
+    const animate = (now: number) => {
       if (!running) return;
-      drawSnow();
+      if (now - lastTick >= 33) {
+        lastTick = now;
+        drawSnow();
+      }
       animationFrame = requestAnimationFrame(animate);
     };
 
     const startSnow = () => {
       if (running || reducedMotion) return;
       running = true;
-      animate();
+      animationFrame = requestAnimationFrame(animate);
     };
 
     const stopSnow = () => {
@@ -91,15 +92,19 @@ export function ChristmasEffects() {
     };
 
     resize();
+    let idleTimer: ReturnType<typeof setTimeout> | undefined;
     if (reducedMotion) {
       drawSnow();
     } else {
-      startSnow();
-      document.addEventListener("visibilitychange", onVisibility);
-      window.addEventListener("resize", resize, { passive: true });
+      idleTimer = setTimeout(() => {
+        startSnow();
+        document.addEventListener("visibilitychange", onVisibility);
+        window.addEventListener("resize", resize, { passive: true });
+      }, 800);
     }
 
     return () => {
+      if (idleTimer) clearTimeout(idleTimer);
       stopSnow();
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", resize);

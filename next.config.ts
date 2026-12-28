@@ -4,9 +4,14 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   serverExternalPackages: ["ssh2-sftp-client", "ssh2", "basic-ftp"],
   trailingSlash: true,
+  skipTrailingSlashRedirect: true,
   images: {
-    unoptimized: true,
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000,
+    remotePatterns: [
+      { protocol: "https", hostname: "**" },
+      { protocol: "http", hostname: "**" },
+    ],
   },
   async headers() {
     return [

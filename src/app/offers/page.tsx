@@ -32,7 +32,7 @@ export default function OffersPage() {
                 Current Specials, Meal Boxes &amp; Weekend Feast
               </h2>
               <p className="text-sm text-[#2d2d2d] leading-relaxed max-w-3xl">
-                Enjoy our Veg Meal Box ($24.99), Non-Veg Meal Box ($26.99), Everyday Lunch Thalis (11:30 am – 3:00 pm), and Weekend Breakfast &amp; Bottomless Brunch specials. Offers are available for dine-in and takeaway unless marked otherwise and cannot be combined with other discounts.
+                Enjoy our Veg Meal Box ($15.99), Non-Veg Meal Box ($16.99), Veg &amp; Non-Veg Meal Deals ($26.99), Everyday Value Lunch Thalis (11:30 am – 3:00 pm), and Weekend Breakfast &amp; Special Menu. Offers are available for dine-in and takeaway unless marked otherwise and cannot be combined with other discounts.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">

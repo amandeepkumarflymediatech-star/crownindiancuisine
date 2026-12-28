@@ -24,12 +24,17 @@ export function ContactSplitSection({
 }) {
   const headingCls =
     headingFont === "arizonia"
+      ? `font-arizonia text-[36px] md:text-[42px] font-medium leading-none ${formSurface === "orange" ? "text-black" : "text-white"}`
+      : `font-playball text-[34px] md:text-[50px] font-medium leading-none ${formSurface === "orange" ? "text-black" : "text-white"}`;
+
+  const leftCardHeadingCls =
+    headingFont === "arizonia"
       ? "font-arizonia text-[36px] md:text-[42px] font-medium text-white leading-none"
       : "font-playball text-[34px] md:text-[50px] font-medium text-white leading-none";
 
   const rightCardCls =
     formSurface === "orange"
-      ? "lg:col-span-7 bg-[#f99a08] rounded-[10px] shadow-[0_0_10px_0_rgba(0,0,0,0.2)] p-6 sm:p-8 text-white"
+      ? "lg:col-span-7 bg-[#f99a08] rounded-[10px] shadow-[0_0_10px_0_rgba(0,0,0,0.2)] p-6 sm:p-8 text-black"
       : "lg:col-span-7 bg-black rounded-[10px] shadow-[0_0_10px_0_rgba(0,0,0,0.2)] p-6 sm:p-8 text-white";
 
   return (
@@ -42,10 +47,10 @@ export function ContactSplitSection({
             backgroundImage: "url('/media/wp-content/uploads/2023/11/bg-form.jpg')",
           }}
         >
-          <div className="absolute inset-0 bg-black/50" />
+          <div className="absolute inset-0 bg-black/70" />
           <div className="relative z-10 space-y-5 font-poppins">
             <div>
-              <h2 className={headingCls}>{leftHeading}</h2>
+              <h2 className={leftCardHeadingCls}>{leftHeading}</h2>
               <ElementorDivider align="left" variant="light" />
             </div>
 

@@ -27,7 +27,6 @@ export function getDefaultRobotsTxt(siteUrl = defaultSite.url): string {
     "Disallow: /admin/",
     "",
     `Sitemap: ${base}/sitemap.xml`,
-    `# LLMs context: ${base}/llms.txt`,
   ].join("\n");
 }
 

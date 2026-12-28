@@ -23,7 +23,7 @@ export function FaqAccordion({
       <section className="pb-[60px] pt-2 px-5 bg-[#fffaf3]">
         <div className="max-w-[1200px] mx-auto">
           <div className="text-center mb-8">
-            <h2 className="font-arizonia text-[34px] md:text-[50px] font-medium text-[#f99a08] leading-tight">
+            <h2 className="font-arizonia text-[34px] md:text-[50px] font-medium text-[#a15000] leading-tight">
               {title}
             </h2>
           </div>
@@ -39,15 +39,15 @@ export function FaqAccordion({
                     aria-expanded={isOpen}
                     className={`w-full py-4 px-5 text-left flex items-center justify-between gap-4 font-poppins text-[16px] font-medium transition-colors cursor-pointer ${
                       isOpen
-                        ? "text-[#f99a08]"
-                        : "text-[#171818] hover:text-[#f99a08]"
+                        ? "text-[#a15000]"
+                        : "text-[#171818] hover:text-[#a15000]"
                     }`}
                   >
                     <span>{faq.question}</span>
                     {isOpen ? (
-                      <Minus className="w-4 h-4 text-[#f99a08] shrink-0" />
+                      <Minus className="w-4 h-4 text-[#a15000] shrink-0" />
                     ) : (
-                      <Plus className="w-4 h-4 text-[#f99a08] shrink-0" />
+                      <Plus className="w-4 h-4 text-[#a15000] shrink-0" />
                     )}
                   </button>
                   {isOpen && (
@@ -93,13 +93,13 @@ export function FaqAccordion({
                     aria-expanded={isOpen}
                     className={`w-full py-4 px-2 text-left flex items-center justify-between gap-4 font-poppins text-[16px] font-medium transition-colors cursor-pointer ${
                       isOpen
-                        ? "text-[#f99a08]"
-                        : "text-[#171818] hover:text-[#f99a08]"
+                        ? "text-[#a15000]"
+                        : "text-[#171818] hover:text-[#a15000]"
                     }`}
                   >
                     <span>{faq.question}</span>
                     {isOpen ? (
-                      <Minus className="w-4 h-4 text-[#f99a08] shrink-0" />
+                      <Minus className="w-4 h-4 text-[#a15000] shrink-0" />
                     ) : (
                       <Plus className="w-4 h-4 text-[#171818] shrink-0" />
                     )}
@@ -151,9 +151,9 @@ export function FaqAccordion({
                 >
                   <span>{faq.question}</span>
                   {isOpen ? (
-                    <Minus className="w-4 h-4 text-[#f99a08] shrink-0" />
+                    <Minus className="w-4 h-4 text-[#a15000] shrink-0" />
                   ) : (
-                    <Plus className="w-4 h-4 text-[#f99a08] shrink-0" />
+                    <Plus className="w-4 h-4 text-[#a15000] shrink-0" />
                   )}
                 </button>
                 {isOpen && (
