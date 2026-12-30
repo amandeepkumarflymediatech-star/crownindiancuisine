@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Upload, X, AlertCircle } from "lucide-react";
+import { uploadAdminImage } from "@/lib/client-upload";
 
 export function ImageUploadField({
   label,
@@ -9,14 +10,17 @@ export function ImageUploadField({
   onChange,
   placeholder = "/media/uploads/...",
   onNotify,
+  onUploadingChange,
 }: {
   label: string;
   value: string;
   onChange: (nextUrl: string) => void;
   placeholder?: string;
   onNotify?: (type: "ok" | "err", text: string) => void;
+  onUploadingChange?: (uploading: boolean) => void;
 }) {
   const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
   const [imgBroken, setImgBroken] = useState(false);
 
   useEffect(() => {
@@ -27,36 +31,21 @@ export function ImageUploadField({
     const file = e.target.files?.[0];
     if (!file) return;
     setUploading(true);
+    setUploadError("");
+    onUploadingChange?.(true);
     try {
-      const fd = new FormData();
-      fd.append("file", file);
-      const res = await fetch("/api/admin/upload/", {
-        method: "POST",
-        body: fd,
-      });
-      const raw = await res.text();
-      let data: { ok?: boolean; url?: string; error?: string } = {};
-      try {
-        data = JSON.parse(raw);
-      } catch {
-        data = {
-          error: `Upload failed (HTTP ${res.status}): ${raw.slice(0, 120) || "Invalid server response"}`,
-        };
-      }
-      if (!res.ok || !data.url) {
-        onNotify?.("err", data.error || `Image upload failed (HTTP ${res.status}).`);
-      } else {
-        setImgBroken(false);
-        onChange(data.url);
-        onNotify?.("ok", `Uploaded ${data.url}`);
-      }
+      const result = await uploadAdminImage(file);
+      setImgBroken(false);
+      onChange(result.url);
+      onNotify?.("ok", `Uploaded ${result.url}`);
     } catch (err) {
-      onNotify?.(
-        "err",
-        err instanceof Error ? err.message : "Network error during image upload."
-      );
+      const msg =
+        err instanceof Error ? err.message : "Network error during image upload.";
+      setUploadError(msg);
+      onNotify?.("err", msg);
     } finally {
       setUploading(false);
+      onUploadingChange?.(false);
       e.target.value = "";
     }
   }
@@ -69,7 +58,10 @@ export function ImageUploadField({
           type="text"
           placeholder={placeholder}
           value={value}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) => {
+            setUploadError("");
+            onChange(e.target.value);
+          }}
           className="flex-1 min-w-0 rounded-xl bg-white border border-gray-200 px-3.5 py-2 text-sm focus:outline-none focus:border-[#f99a08]"
         />
         <label className="inline-flex items-center justify-center gap-1.5 bg-[#0d0d0d] hover:bg-black text-[#f99a08] text-xs font-bold px-3.5 py-2 rounded-xl cursor-pointer shrink-0">
@@ -78,11 +70,19 @@ export function ImageUploadField({
           <input
             type="file"
             accept="image/*"
+            disabled={uploading}
             onChange={handleFile}
             className="hidden"
           />
         </label>
       </div>
+
+      {uploadError && (
+        <div className="flex items-start gap-1.5 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span>{uploadError}</span>
+        </div>
+      )}
 
       {value && (
         <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-white border border-gray-200">

@@ -26,6 +26,7 @@ import {
   type FileLoader,
 } from "ckeditor5";
 import "ckeditor5/ckeditor5.css";
+import { uploadAdminImage } from "@/lib/client-upload";
 
 class LocalUploadAdapter {
   private loader: FileLoader;
@@ -37,23 +38,8 @@ class LocalUploadAdapter {
   async upload(): Promise<{ default: string }> {
     const file = await this.loader.file;
     if (!file) throw new Error("No file selected");
-    const fd = new FormData();
-    fd.append("file", file);
-    const res = await fetch("/api/admin/upload/", {
-      method: "POST",
-      body: fd,
-    });
-    const raw = await res.text();
-    let data: { url?: string; error?: string } = {};
-    try {
-      data = JSON.parse(raw);
-    } catch {
-      throw new Error(`Upload failed (HTTP ${res.status})`);
-    }
-    if (!res.ok || !data.url) {
-      throw new Error(data.error || "Upload failed");
-    }
-    return { default: data.url };
+    const result = await uploadAdminImage(file);
+    return { default: result.url };
   }
 
   abort(): void {

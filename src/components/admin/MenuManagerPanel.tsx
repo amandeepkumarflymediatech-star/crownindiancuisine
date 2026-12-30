@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Plus, Save, Trash2, Upload, Search } from "lucide-react";
+import { uploadAdminImage } from "@/lib/client-upload";
 import { AdminPagination } from "./AdminPagination";
 import type { AdminMenuCategory, AdminMenuDeal, AdminMenuItem } from "./types";
 
@@ -161,17 +162,18 @@ export function MenuManagerPanel({
   async function handleDishUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    const fd = new FormData();
-    fd.append("file", file);
-    const res = await fetch("/api/admin/upload/", { method: "POST", body: fd });
-    const d = await res.json();
-    if (res.ok) {
-      setItemForm((f) => ({ ...f, image: d.url }));
-      showToast("ok", `Uploaded ${d.url}`);
-    } else {
-      showToast("err", d.error || "Upload failed");
+    try {
+      const result = await uploadAdminImage(file);
+      setItemForm((f) => ({ ...f, image: result.url }));
+      showToast("ok", `Uploaded ${result.url}`);
+    } catch (err) {
+      showToast(
+        "err",
+        err instanceof Error ? err.message : "Failed to upload dish photo."
+      );
+    } finally {
+      e.target.value = "";
     }
-    e.target.value = "";
   }
 
   return (

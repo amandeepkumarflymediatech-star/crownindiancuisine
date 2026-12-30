@@ -51,7 +51,7 @@ const emptyBlogForm: BlogFormState = {
   slug: "",
   excerpt: "",
   articleHtml: "",
-  featuredImage: "/media/wp-content/uploads/2023/11/logonrew-1.png",
+  featuredImage: "",
   featuredAlt: "",
   authorName: "Crown Indian Cuisine",
   date: "",
@@ -94,6 +94,7 @@ export function BlogsManagerPanel({
   const [form, setForm] = useState<BlogFormState>(emptyBlogForm);
   const [previewHtml, setPreviewHtml] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [loadingPost, setLoadingPost] = useState(false);
   const didAutoLoadRef = useRef(false);
   const editorRef = useRef<HTMLFormElement>(null);
@@ -435,6 +436,7 @@ export function BlogsManagerPanel({
           <ImageUploadField
             label="Featured Image (URL or Local Upload)"
             value={form.featuredImage}
+            onUploadingChange={setUploadingImage}
             onChange={(url) =>
               setForm((f) => {
                 const prevImg = f.featuredImage;
@@ -448,7 +450,7 @@ export function BlogsManagerPanel({
                 };
               })
             }
-            placeholder="/media/uploads/..."
+            placeholder="Click Upload Local or paste image URL..."
             onNotify={showToast}
           />
 
@@ -727,6 +729,7 @@ export function BlogsManagerPanel({
             <ImageUploadField
               label="OG Image (URL or Local Upload)"
               value={form.ogImage}
+              onUploadingChange={setUploadingImage}
               onChange={(url) => setForm((f) => ({ ...f, ogImage: url }))}
               onNotify={showToast}
             />
@@ -753,11 +756,17 @@ export function BlogsManagerPanel({
 
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || uploadingImage}
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#f99a08] hover:bg-[#e08900] disabled:opacity-60 text-black font-bold px-6 py-3 rounded-full cursor-pointer"
         >
           <Save className="w-4 h-4" />
-          {saving ? "Saving..." : form.id ? "Update Blog & SEO" : "Publish Blog Post"}
+          {uploadingImage
+            ? "Waiting for image upload..."
+            : saving
+            ? "Saving..."
+            : form.id
+            ? "Update Blog & SEO"
+            : "Publish Blog Post"}
         </button>
       </form>
     </div>
