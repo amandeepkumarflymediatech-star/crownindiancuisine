@@ -164,8 +164,16 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* CKEditor 5 Admin styling */
+.crown-ckeditor .ck-editor__editable_inline,
+.crown-ckeditor .ck-source-editing-area,
+.crown-ckeditor .ck-source-editing-area textarea {
+  min-height: var(--ck-editor-height, 480px);
+  height: var(--ck-editor-height, 480px);
+  max-height: 1200px;
+  overflow-y: auto;
+}
+
 .crown-ckeditor .ck-editor__editable_inline {
-  min-height: 280px;
   padding: 0.75rem 1rem;
   font-size: 0.95rem;
   line-height: 1.7;

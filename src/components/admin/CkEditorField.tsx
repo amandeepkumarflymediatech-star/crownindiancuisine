@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { CKEditor } from "@ckeditor/ckeditor5-react";
+import { Maximize2, Minimize2, MoveVertical } from "lucide-react";
 import {
   Alignment,
   BlockQuote,
@@ -55,17 +57,95 @@ function LocalUploadAdapterPlugin(editor: Editor) {
     new LocalUploadAdapter(loader);
 }
 
+const HEIGHT_PRESETS = [
+  { label: "Compact", value: 320 },
+  { label: "Default", value: 480 },
+  { label: "Tall", value: 700 },
+  { label: "XL", value: 920 },
+];
+
 export default function CkEditorField({
   value,
   onChange,
   placeholder = "Write your content here...",
+  defaultHeight = 480,
 }: {
   value: string;
   onChange: (html: string) => void;
   placeholder?: string;
+  defaultHeight?: number;
 }) {
+  const [editorHeight, setEditorHeight] = useState(defaultHeight);
+  const dragStartRef = useRef<{ y: number; height: number } | null>(null);
+
+  const startResizeDrag = (clientY: number) => {
+    dragStartRef.current = { y: clientY, height: editorHeight };
+    const onMove = (ev: MouseEvent) => {
+      if (!dragStartRef.current) return;
+      const delta = ev.clientY - dragStartRef.current.y;
+      setEditorHeight(Math.max(240, Math.min(1200, dragStartRef.current.height + delta)));
+    };
+    const onTouchMove = (ev: TouchEvent) => {
+      if (!dragStartRef.current || !ev.touches[0]) return;
+      const delta = ev.touches[0].clientY - dragStartRef.current.y;
+      setEditorHeight(Math.max(240, Math.min(1200, dragStartRef.current.height + delta)));
+    };
+    const stop = () => {
+      dragStartRef.current = null;
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", stop);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", stop);
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", stop);
+    window.addEventListener("touchmove", onTouchMove, { passive: true });
+    window.addEventListener("touchend", stop);
+  };
+
   return (
-    <div className="crown-ckeditor rounded-xl overflow-hidden border border-gray-200 bg-white">
+    <div
+      className="crown-ckeditor rounded-xl overflow-hidden border border-gray-200 bg-white"
+      style={{ "--ck-editor-height": `${editorHeight}px` } as React.CSSProperties}
+    >
+      <div className="flex items-center justify-between gap-2 px-3 py-1.5 bg-gray-50 border-b border-gray-200 text-xs">
+        <span className="text-gray-500 font-medium">
+          Editor height: <strong className="text-[#141b38]">{editorHeight}px</strong>
+        </span>
+        <div className="flex items-center gap-1 flex-wrap">
+          {HEIGHT_PRESETS.map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              onClick={() => setEditorHeight(preset.value)}
+              className={`px-2 py-0.5 rounded-md font-semibold transition-colors cursor-pointer ${
+                editorHeight === preset.value
+                  ? "bg-[#141b38] text-[#f99a08]"
+                  : "bg-white text-gray-600 border border-gray-200 hover:border-[#f99a08]"
+              }`}
+            >
+              {preset.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            title="Decrease height"
+            onClick={() => setEditorHeight((h) => Math.max(240, h - 100))}
+            className="p-1 rounded-md bg-white border border-gray-200 text-gray-600 hover:border-[#f99a08] cursor-pointer"
+          >
+            <Minimize2 className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            title="Increase height"
+            onClick={() => setEditorHeight((h) => Math.min(1200, h + 100))}
+            className="p-1 rounded-md bg-white border border-gray-200 text-gray-600 hover:border-[#f99a08] cursor-pointer"
+          >
+            <Maximize2 className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
+
       <CKEditor
         editor={ClassicEditor}
         data={value}
@@ -135,6 +215,22 @@ export default function CkEditorField({
           onChange(data);
         }}
       />
+
+      <div
+        role="separator"
+        aria-label="Drag to resize editor height"
+        onMouseDown={(e) => {
+          e.preventDefault();
+          startResizeDrag(e.clientY);
+        }}
+        onTouchStart={(e) => {
+          if (e.touches[0]) startResizeDrag(e.touches[0].clientY);
+        }}
+        className="h-5 bg-gray-50 hover:bg-amber-50 border-t border-gray-200 flex items-center justify-center gap-1.5 text-[11px] text-gray-500 cursor-ns-resize select-none"
+      >
+        <MoveVertical className="w-3 h-3 text-[#a15000]" />
+        <span>Drag to resize</span>
+      </div>
     </div>
   );
 }
